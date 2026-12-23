@@ -13,7 +13,9 @@
     "auth": {
       "appName": "in-writing",
       "emailAndPassword": {
-        "enabled": true
+        "enabled": true,
+        // Test version: only accounts made from the CLI can sign in.
+        "disableSignUp": true
       }
     }
   }

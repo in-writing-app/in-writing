@@ -3,6 +3,9 @@ import { useState } from 'react'
 import type { Backend } from '../data/amplifyStore'
 import { PageTitle } from './parts'
 
+/** Keep in step with disableSignUp in amplify.jsonc. */
+const SIGN_UP_OPEN = false
+
 export function Account({ backend, email, onChange }: { backend: Backend; email: string | null; onChange: () => Promise<void> }) {
   const [mode, setMode] = useState<'in' | 'up'>('in')
   const [message, setMessage] = useState('')
@@ -42,11 +45,12 @@ export function Account({ backend, email, onChange }: { backend: Backend; email:
         <p className="error" role="alert">{message}</p>
         <button className="button" disabled={busy}>{mode === 'in' ? 'Sign in' : 'Create account'}</button>
       </form>
-      <p>
+      {!SIGN_UP_OPEN && <p>This is a test version, so new accounts are closed. You can use everything else without one.</p>}
+      {SIGN_UP_OPEN && <p>
         <button type="button" className="link" onClick={() => (setMode(mode === 'in' ? 'up' : 'in'), setMessage(''))}>
           {mode === 'in' ? 'Create an account' : 'I already have an account'}
         </button>
-      </p>
+      </p>}
     </section>
   )
 }
