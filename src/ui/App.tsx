@@ -88,7 +88,7 @@ export function App() {
             ? 'The demo keeps nothing. It is gone when you close or reload the page.'
             : store.kind === 'browser'
               ? 'Your cases are saved only in this browser, on this device. If you clear its data, they are gone.'
-              : 'Your cases are saved in your account. Only you can see them.'}{' '}
+              : 'Your cases are saved in your account. Other users cannot see them.'}{' '}
           The reply is read on your device with simple rules. This is not legal advice.
         </p>
       </footer>
