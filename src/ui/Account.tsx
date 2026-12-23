@@ -1,4 +1,4 @@
-/** UNTESTED against a real backend. Shown only when the build has a backend URL. */
+/** Sign-in and sign-out tried on a deployed `preview`. Shown only when the build has a backend URL. */
 import { useState } from 'react'
 import type { Backend } from '../data/amplifyStore'
 import { PageTitle } from './parts'

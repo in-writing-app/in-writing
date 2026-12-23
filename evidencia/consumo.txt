@@ -1,0 +1,5 @@
+Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflejar el consumo)
+2026-12-23 22:06 UTC | antes de desplegar | plan FREE | ACTIVE | 100.0  USD
+2026-12-23 22:08 UTC | tras desplegar | plan FREE | ACTIVE | 120.0  USD
+2026-12-23 22:10 UTC | tras las pruebas | plan FREE | ACTIVE | 120.0  USD
+2026-12-23 22:11 UTC | cierre | plan FREE | ACTIVE | 120.0  USD

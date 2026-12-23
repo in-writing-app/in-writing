@@ -1,9 +1,6 @@
 /**
- * UNTESTED against a real backend.
- *
- * Written from the aws-amplify skill's references for the Amplify Gen 3 Data API and
- * sign-in. It type-checks, and the SQL behind it runs in tests/migrations.test.ts, but no
- * backend (local or in AWS) has ever answered these calls. Try it on `preview` first.
+ * Tried on a deployed `preview` on 2026-12-23: sign-in, save, status change, reload, sign-out.
+ * Not tried there yet from the page: deleting a case and sharing its outcome.
  *
  * Row level security does the access control: no query here filters by owner on purpose.
  */

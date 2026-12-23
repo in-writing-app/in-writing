@@ -1,0 +1,49 @@
+Prueba real contra el entorno preview de AWS, 2026-12-23 22:08-22:09 UTC.
+Usuarios inventados (example.com), borrados al terminar. Sin direccion ni datos de cuenta.
+
+OK    registro publico rechazado por el servicio  [400 EMAIL_PASSWORD_SIGN_UP_DISABLED]
+OK    no se creo la cuenta
+OK    otra via de alta cerrada /auth/sign-in/magic-link  [404]
+OK    otra via de alta cerrada /auth/email-otp/send-verification-otp  [404]
+OK    otra via de alta cerrada /auth/sign-in/anonymous  [404]
+OK    visitante no lee cases  [401 42501]
+OK    visitante no lee case_events  [401 42501]
+OK    visitante no consulta el directorio  [401 42501]
+OK    visitante no escribe  [401 42501]
+OK    sin clave publicable no responde  [401]
+OK    entra inwriting-test-ana  [200]
+OK    entra inwriting-test-ben  [200]
+OK    entra inwriting-test-cleo  [200]
+OK    contrasena incorrecta rechazada  [401]
+OK    Ana guarda un caso  [201 ]
+OK    Ben no ve el caso de Ana  [[]]
+OK    Ben no ve el historial de Ana
+OK    ni pidiendolo por su id
+OK    Ben no lo cambia  [200]
+OK    Ben no lo borra  [200]
+OK    Ben no crea un caso a nombre de Ana  [409 WRITE_CONFLICT]
+OK    Ben no escribe en el historial de Ana  [409 WRITE_CONFLICT]
+OK    el caso de Ana sigue intacto
+OK    Ana no puede pasar su caso a otra cuenta  [409]
+OK    la base rechaza un motivo no elegido  [400 23514]
+OK    3 casos de una sola persona no salen en el directorio  [[]]
+OK    con 3 personas sale solo el agregado  [[{"entity":"Test Clinic (invented)","cases":5,"answered_in_writing":5,"median_days":4}]]
+OK    demo sin registro en la web
+OK    noindex servido
+OK    directorio de la demo con rotulo de ejemplo
+OK    la web no ofrece crear cuenta
+OK    inicio de sesion en la web
+OK    la web guarda el caso en la cuenta  [#/cases/c ]
+OK    y esta en la base de datos  [[{"entity":"Oficina Ejemplo","status":"draft"}]]
+OK    cambio de estado con historial  [[{"status":"sent","sent_on":"2026-12-23","case_events":[{"status":"draft","happened_on":"2026-12-23"},{"status":"sent","happened_on":"2026-12-23"}]}]]
+OK    sigue tras recargar
+OK    directorio real abre  [Who answers in writing How often each organisation answered a letter in writing, and how long it took. No organisation has 3 shared cases yet. “Typical wait” is]
+OK    cierra sesion
+OK    sin sesion ya no se ve el caso
+OK    movil 390 px sin desbordes
+OK    la demo funciona con el servidor caido
+usuarios que quedan: 0
+TOTAL 41 OK, 0 fallos
+
+Despliegue: 117 s en total desde el comando; 35 s de construccion y publicacion (migraciones 25 s, build 6,2 s, publicar 1,5 s).
+Aviso del despliegue: el analisis de seguridad de la CLI (db lint) NO se ejecuto; necesita Docker o psql 16.

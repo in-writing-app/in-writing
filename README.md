@@ -15,9 +15,11 @@ writing, and plans what to do if nobody answers.
 
 - Tested: text rules, letters, dates, calendar file, browser storage, and the SQL
   migrations with their row level security in an in-process Postgres (PGlite).
-- NOT tested: `src/data/amplifyStore.ts` and `src/ui/Account.tsx`. No Amplify backend,
-  local or deployed, has run this app yet. The PGlite tests use a stand-in for Amplify's
-  `auth` schema.
+- Tested on a deployed `preview` (2026-12-23, invented users, 41 checks): sign-up refused,
+  sign-in, saving, one user cannot read or change another's cases, signed-out visitors read
+  nothing, the directory returns totals only. See `evidencia/prueba-en-aws.txt`.
+- NOT tested there: deleting a case and sharing its outcome from the page, and the CLI's
+  security lint (`db lint`), which needs Docker or psql 16.
 
 Without `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` at build time, cases stay
 in the person's browser. The analysis uses rules only; `src/core/analyser.ts` is where a model
