@@ -47,3 +47,44 @@ TOTAL 41 OK, 0 fallos
 
 Despliegue: 117 s en total desde el comando; 35 s de construccion y publicacion (migraciones 25 s, build 6,2 s, publicar 1,5 s).
 Aviso del despliegue: el analisis de seguridad de la CLI (db lint) NO se ejecuto; necesita Docker o psql 16.
+
+== Segunda prueba: borrar y compartir desde la web (3 usuarios inventados, ya borrados) ==
+OK    entra inwriting-test-ana  [200]
+OK    entra inwriting-test-ben  [200]
+OK    entra inwriting-test-cleo  [200]
+OK    entra en la web 0
+OK    guarda
+OK    casilla de compartir apagada por defecto
+OK    compartir: la web lo confirma
+OK    compartido en la base  [[{"share_outcome":true,"status":"answered","sent_on":"2026-12-24","answered_on":"2026-12-24"}]]
+OK    con 1 persona(s) el directorio sigue vacio
+OK    entra en la web 1
+OK    guarda
+OK    casilla de compartir apagada por defecto
+OK    compartir: la web lo confirma
+OK    compartido en la base  [[{"share_outcome":true,"status":"answered","sent_on":"2026-12-24","answered_on":"2026-12-24"}]]
+OK    con 2 persona(s) el directorio sigue vacio
+OK    entra en la web 2
+OK    guarda
+OK    casilla de compartir apagada por defecto
+OK    compartir: la web lo confirma
+OK    compartido en la base  [[{"share_outcome":true,"status":"answered","sent_on":"2026-12-24","answered_on":"2026-12-24"}]]
+OK    con 3 personas la web muestra solo el total  [Who answers in writing How often each organisation answered a letter in writing, and how long it took. Written answers by organisation Organisation Answered in writing Typical wait Invented Clinic 3 of 3 0 days “Typical wait” is t]
+OK    dejar de compartir: la web lo confirma
+OK    y desaparece del directorio
+OK    pide confirmacion
+OK    Keep it no borra
+OK    borrar: vuelve a la lista
+OK    caso e historial borrados de la base
+OK    sigue borrado tras recargar
+OK    los casos de los demas siguen
+OK    los casos de los demas siguen
+OK    limpieza: 0 casos y 0 historial
+OK    limpieza: 0 casos y 0 historial
+OK    limpieza: 0 casos y 0 historial
+OK    sin errores de consola
+borrado inwriting-test-ana@example.com
+borrado inwriting-test-ben@example.com
+borrado inwriting-test-cleo@example.com
+usuarios que quedan: 0
+TOTAL 34 OK, 0 fallos

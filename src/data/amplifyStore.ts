@@ -1,6 +1,6 @@
 /**
- * Tried on a deployed `preview` on 2026-12-23: sign-in, save, status change, reload, sign-out.
- * Not tried there yet from the page: deleting a case and sharing its outcome.
+ * Tried on a deployed `preview` on 2026-12-23: sign-in, save, status change, reload,
+ * sharing and unsharing an outcome, delete, sign-out.
  *
  * Row level security does the access control: no query here filters by owner on purpose.
  */

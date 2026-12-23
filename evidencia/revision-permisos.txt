@@ -1,0 +1,20 @@
+Manual review of migrations/ (2026-12-23). It replaces `db lint`, which needs Docker or psql 16.
+The skill documents the lint as advisory: a lint that could not run does not fail a deploy.
+
+- cases, case_events: row level security on; one policy per operation, all `to authenticated`,
+  owner = (select auth.uid()); update has USING and WITH CHECK. No grant to anon.
+- case_events: select and insert only, so nobody edits or deletes a history row by itself.
+  Insert also requires that the case belongs to the caller.
+- log_case_status(): trigger, SECURITY INVOKER, search_path = ''. Policies still apply.
+- who_answers_in_writing(): the only SECURITY DEFINER function. search_path = '', table name
+  schema-qualified, no arguments, no dynamic SQL, execute revoked from public and anon.
+  Returns name and totals, with at least 3 cases and 3 people. It is the pattern the skill
+  documents for public counts over private rows.
+- Primary keys on both tables; every foreign key has an index.
+
+Low-severity limits, to settle before opening sign-up:
+- An owner can add extra rows to the history of their own case through the API.
+- One person with 3 accounts could put false data in the directory.
+- Someone watching the totals before and after a new shared case could infer that case's outcome.
+- There is no limit on how many cases an account can create.
+- The operator of the backend can read stored cases: say "other users", not "only you".

@@ -15,11 +15,12 @@ writing, and plans what to do if nobody answers.
 
 - Tested: text rules, letters, dates, calendar file, browser storage, and the SQL
   migrations with their row level security in an in-process Postgres (PGlite).
-- Tested on a deployed `preview` (2026-12-23, invented users, 41 checks): sign-up refused,
+- Tested on a deployed `preview` (2026-12-23, invented users, 75 checks): sign-up refused,
   sign-in, saving, one user cannot read or change another's cases, signed-out visitors read
-  nothing, the directory returns totals only. See `evidencia/prueba-en-aws.txt`.
-- NOT tested there: deleting a case and sharing its outcome from the page, and the CLI's
-  security lint (`db lint`), which needs Docker or psql 16.
+  nothing, the directory returns totals only,
+  sharing and deleting a case from the page. See `evidencia/prueba-en-aws.txt`.
+- NOT run: the CLI's security lint (`db lint`), which needs Docker or psql 16. It is advisory:
+  a deploy does not depend on it. The migrations were reviewed by hand instead.
 
 Without `AMPLIFY_BACKEND_URL` and `AMPLIFY_BACKEND_PUBLISHABLE_KEY` at build time, cases stay
 in the person's browser. The analysis uses rules only; `src/core/analyser.ts` is where a model
