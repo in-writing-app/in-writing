@@ -1,0 +1,17 @@
+Que aporto la skill aws-amplify y donde se ve en el codigo
+Solo se ejecutaron comandos locales (ver uso-skill.txt). No hay app, backend ni recursos en AWS.
+
+backend-migrations-create.md      -> migrations/*.sql creadas con "local migration create", nunca a mano
+backend-auth-grants-rls.md,
+backend-auth-policies.md          -> permisos, RLS y una politica por operacion con (select auth.uid())
+                                     agregados del directorio con funcion security definer y search_path vacio
+backend-sdk-client.md,
+backend-auth-config.md / signin   -> src/data/amplifyStore.ts, src/ui/Account.tsx (SIN PROBAR), vite.config.ts
+core-app.md                       -> amplify.jsonc
+SKILL.md, "Web surface"           -> CSP en la pagina, porque amplify.jsonc no admite cabeceras
+
+Ultima comprobacion local:
+Wed Dec 23 23:03:09 CET 2026
+ Test Files  4 passed (4)
+      Tests  94 passed (94)
+npm run build: sin errores
