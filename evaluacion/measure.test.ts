@@ -1,17 +1,44 @@
 // Measures the rules on one set. It reports; it does not fail when the rules miss.
+// With NOVA=1 it adds the second reading, as if the person agreed with everything. The answers are asked for once
+// and kept in answers-SET.json; a call that fails counts as "rules only", as in the app.
 // Run: SET=replies OUT=REGRESSION TITLE="..." npx vitest run --config evaluacion/vitest.config.ts --root .
-import { readFileSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { analyseText } from '../src/core/rules'
+import { applyProposals, asLetter, checkProposals, newProposals, SYSTEM } from '../src/core/second'
 
 type Labels = { voice: boolean; written: boolean; closed: boolean; deadline: boolean; verdict: string }
 const { SET = 'development', OUT = '', TITLE = `Result of the rules on ${SET}.json` } = process.env
 const set: (Labels & { id: string; lang: 'en' | 'es'; text: string })[] = JSON.parse(readFileSync(`evaluacion/${SET}.json`, 'utf8'))
 const kinds = ['voice', 'written', 'closed', 'deadline'] as const
 
-test('measure the rules', () => {
-  const rows = set.map((r) => {
-    const a = analyseText(r.text, '2026-12-01')
+type Answer = { id: string; raw?: string; ms?: number; tokens?: [number, number]; error?: string }
+function ask(id: string, text: string): Answer {
+  const request = {
+    modelId: 'amazon.nova-lite-v1:0',
+    system: [{ text: SYSTEM }],
+    messages: [{ role: 'user', content: [{ text: asLetter(text) }] }],
+    inferenceConfig: { temperature: 0, maxTokens: 500 },
+  }
+  try {
+    const r = JSON.parse(execFileSync('aws', ['bedrock-runtime', 'converse', '--region', 'eu-north-1', '--output', 'json', '--cli-input-json', JSON.stringify(request)], { encoding: 'utf8', stdio: 'pipe' }))
+    return { id, raw: r.output.message.content[0].text, ms: r.metrics.latencyMs, tokens: [r.usage.inputTokens, r.usage.outputTokens] }
+  } catch {
+    return { id, error: 'call failed' }
+  }
+}
+const file = `evaluacion/answers-${SET}.json`
+let answers: Answer[] = []
+if (process.env.NOVA) {
+  if (!existsSync(file)) writeFileSync(file, JSON.stringify(set.map((r) => ask(r.id, r.text)), null, 1) + '\n')
+  answers = JSON.parse(readFileSync(file, 'utf8'))
+}
+
+test('measure', { timeout: 400_000 }, () => {
+  const rows = set.map((r, i) => {
+    const rules = analyseText(r.text, '2026-12-01')
+    const a = applyProposals(rules, newProposals(rules, checkProposals(answers[i]?.raw ?? '', r.text) ?? []))
     const has = (k: string) => a.spans.some((s) => s.kind === k)
     const got: Labels = { voice: has('voice'), written: has('written'), closed: has('closed'), deadline: a.deadline !== null, verdict: a.verdict }
     return { r, got, lang: a.lang }
@@ -30,6 +57,12 @@ test('measure the rules', () => {
   line('Says "you can write" when you cannot', (x) => x.got.verdict === 'written_open', (x) => x.r.verdict !== 'written_open')
   line('Says "voice only" when there is a way to write', (x) => x.got.verdict === 'voice_only', (x) => x.r.verdict === 'written_open')
   line('Says "unclear" when it is not', (x) => x.got.verdict === 'unclear', (x) => x.r.verdict !== 'unclear')
+  if (answers.length) {
+    const sum = (i: 0 | 1) => answers.reduce((n, a) => n + (a.tokens?.[i] ?? 0), 0)
+    const ms = answers.flatMap((a) => a.ms ?? []).sort((x, y) => x - y)
+    const useless = set.filter((r, i) => answers[i]!.raw !== undefined && !checkProposals(answers[i]!.raw!, r.text)).length
+    out.push('', `Calls: ${answers.length}, failed: ${answers.filter((a) => a.error).length}, answer not usable: ${useless}. Tokens in and out: ${sum(0)} and ${sum(1)}. Median time in the model: ${ms[ms.length >> 1]} ms.`)
+  }
   out.push('', '## Every miss', '')
   for (const { r, got } of rows) {
     const bad = kinds.filter((k) => got[k] !== r[k]).map((k) => `${k} ${got[k] ? 'false alarm' : 'missed'}`)

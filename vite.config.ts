@@ -13,7 +13,7 @@ const csp = [
   "style-src 'self'",
   "font-src 'self' data:",
   "img-src 'self'",
-  `connect-src ${backendUrl ? new URL(backendUrl).origin : "'none'"}`,
+  `connect-src ${backendUrl ? `'self' ${new URL(backendUrl).origin}` : "'none'"}`,
   "base-uri 'none'",
   "form-action 'none'",
 ].join('; ')

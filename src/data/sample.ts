@@ -37,6 +37,12 @@ export const SAMPLE_REPLIES: SampleReply[] = [
     text: () =>
       'Your case number is BE-7731.\n\nThe quickest way to sort this out is to call us on 01632 960 742. If you cannot call, write to support@brightwell.example and we will answer within 5 working days.\n\nBrightwell Energy',
   },
+  {
+    label: 'Pharmacy, unusual wording',
+    entity: 'Harrowby Lane Pharmacy',
+    text: () =>
+      'Thank you for asking about your repeat prescription.\n\nYour reference: HL-5567\n\nChanges to a prescription are only agreed in a short conversation with our pharmacist, any weekday before noon. Messages sent to this address are deleted unread.\n\nHarrowby Lane Pharmacy',
+  },
 ]
 
 export function sampleCases(today: string): CaseRecord[] {

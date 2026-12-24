@@ -5,7 +5,9 @@ import { reasonToShare, writeLetter } from '../core/letter'
 import { buildSchedule } from '../core/schedule'
 import type { Analysis, Disclosure, Lang, Verdict } from '../core/types'
 import { SAMPLE_REPLIES } from '../data/sample'
+import type { SecondReader } from '../data/secondReading'
 import type { CaseStore } from '../data/store'
+import { SecondReading } from './SecondReading'
 import { CopyButton, Legend, MarkedText, PageTitle, Schedule, VERDICT } from './parts'
 
 const DISCLOSURE: { value: Disclosure; label: string; hint: string }[] = [
@@ -16,7 +18,7 @@ const DISCLOSURE: { value: Disclosure; label: string; hint: string }[] = [
 
 const analyser: ReplyAnalyser = rulesAnalyser
 
-export function NewRequest({ store, base }: { store: CaseStore; base: string }) {
+export function NewRequest({ store, base, secondReader }: { store: CaseStore; base: string; secondReader: SecondReader | null }) {
   const demo = store.kind === 'demo'
   const now = today()
   const first = SAMPLE_REPLIES[0]!
@@ -25,6 +27,8 @@ export function NewRequest({ store, base }: { store: CaseStore; base: string }) 
   const [receivedOn, setReceivedOn] = useState(now)
   const [analysis, setAnalysis] = useState<Analysis | null>(null)
   const [message, setMessage] = useState('')
+  /** Goes up with every reading, so a second reading never outlives the text it was about. */
+  const [reading, setReading] = useState(0)
 
   const [request, setRequest] = useState('')
   const [name, setName] = useState('')
@@ -44,6 +48,7 @@ export function NewRequest({ store, base }: { store: CaseStore; base: string }) 
     }
     setMessage('')
     setAnalysis(await analyser.analyse(value, on))
+    setReading((n) => n + 1)
     setEdited(null)
     setUndo(null)
     if (focus) requestAnimationFrame(() => result.current?.focus())
@@ -185,6 +190,9 @@ export function NewRequest({ store, base }: { store: CaseStore; base: string }) 
                 <p>{VERDICT[analysis.verdict].text}</p>
               </div>
               <MarkedText text={text} spans={analysis.spans} />
+              {(demo || secondReader) && (
+                <SecondReading key={reading} text={text} analysis={analysis} read={demo ? 'recorded' : secondReader!} onAgree={(a) => change(() => setAnalysis(a))} />
+              )}
             </>
           ) : (
             <p>Press “Read the reply”. We mark these parts in their own words:</p>

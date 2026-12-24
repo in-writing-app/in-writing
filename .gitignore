@@ -2,6 +2,8 @@
 /amplify.local.json
 node_modules/
 dist/
+/.server/
+/.amplify/
 .env*
 .DS_Store
 entrega-privada/

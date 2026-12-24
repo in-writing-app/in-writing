@@ -3,6 +3,7 @@ import { today } from '../core/dates'
 import type { Backend } from '../data/amplifyStore'
 import { browserStore, demoStore } from '../data/localStore'
 import { sampleCases, sampleOutcomes } from '../data/sample'
+import type { SecondReader } from '../data/secondReading'
 import type { CaseStore, DoorDesk } from '../data/store'
 import { Account } from './Account'
 import { CaseDetail, CaseList } from './Cases'
@@ -22,7 +23,7 @@ const readHash = () => location.hash.replace(/^#\/?/, '').split('/').filter(Bool
 
 export function App() {
   const [path, setPath] = useState(readHash)
-  const [account, setAccount] = useState<{ backend: Backend; store: CaseStore; desk: DoorDesk; email: string | null } | null>(null)
+  const [account, setAccount] = useState<{ backend: Backend; store: CaseStore; desk: DoorDesk; second: SecondReader; email: string | null } | null>(null)
 
   useEffect(() => {
     const onHash = () => {
@@ -36,9 +37,10 @@ export function App() {
   // The backend code loads only when the build has a backend. The demo never asks for it.
   const refresh = useCallback(async () => {
     const { connect, amplifyStore, amplifyDesk } = await import('../data/amplifyStore')
+    const { secondReader } = await import('../data/secondReading')
     const backend = connect(BACKEND_URL!, BACKEND_KEY!)
     const { data } = await backend.auth.getSession()
-    setAccount({ backend, store: amplifyStore(backend), desk: amplifyDesk(backend), email: data?.session ? (data.session.user.email ?? '') : null })
+    setAccount({ backend, store: amplifyStore(backend), desk: amplifyDesk(backend), second: secondReader(backend), email: data?.session ? (data.session.user.email ?? '') : null })
   }, [])
   useEffect(() => {
     if (hasBackend) void refresh()
@@ -90,7 +92,7 @@ export function App() {
         ) : page === 'account' && account ? (
           <Account backend={account.backend} email={account.email} onChange={refresh} />
         ) : (
-          <NewRequest key={base} store={store} base={base} />
+          <NewRequest key={base} store={store} base={base} secondReader={!isDemo && signedIn ? account.second : null} />
         )}
       </main>
       <footer>
@@ -101,7 +103,7 @@ export function App() {
             : store.kind === 'browser'
               ? 'Your cases are saved only in this browser, on this device. If you clear its data, they are gone.'
               : 'Your cases are saved in your account. Other users cannot see them.'}{' '}
-          The reply is read on your device with simple rules. This is not legal advice.
+          The reply is read on your device with simple rules.{store.kind === 'amplify' && ' It goes to an AI model only if you ask for a second reading.'} This is not legal advice.
         </p>}
       </footer>
     </>

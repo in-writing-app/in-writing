@@ -28,7 +28,7 @@ beforeAll(async () => {
     create table auth."user" (id text primary key);
     create function auth.uid() returns text language sql stable as $$ select nullif(current_setting('app.uid', true), '') $$;
     grant usage on schema auth, public to anon, authenticated;
-    insert into auth."user" values ('a'), ('b'), ('c'), ('d'), ('e'), ('f'), ('cap');
+    insert into auth."user" values ('a'), ('b'), ('c'), ('d'), ('e'), ('f'), ('cap'), ('s1'), ('s2'), ('s3');
     alter default privileges revoke execute on functions from public;
     grant execute on function auth.uid() to anon, authenticated;`)
   for (const f of readdirSync(dir).sort()) await db.exec(readFileSync(new URL(f, dir), 'utf8'))
@@ -189,5 +189,27 @@ describe('the door', () => {
     expect(all).not.toContain(token)
     await as('a', `delete from public.cases where id = '${caseId}'`)
     expect(await open(token)).toEqual([])
+  })
+})
+
+describe('limits of the second reading', () => {
+  const claim = (user: string | null) => as<{ r: string }>(user, 'select public.claim_second_reading() as r').then((x) => x[0]!.r)
+  it('refuses a visitor who is not signed in, and hides its tables', async () => {
+    await expect(claim(null)).rejects.toThrow(/permission denied/)
+    await expect(as('s1', 'select * from private.second_reading_people')).rejects.toThrow(/permission denied/)
+    await expect(as('s1', 'delete from private.second_reading_days')).rejects.toThrow(/permission denied/)
+  })
+  it('stops one person at 10 a day without stopping another', async () => {
+    for (let i = 0; i < 10; i++) expect(await claim('s1')).toBe('ok')
+    expect(await claim('s1')).toBe('user_limit')
+    expect(await claim('s2')).toBe('ok')
+    expect((await db.query<{ used: number }>('select used from private.second_reading_days')).rows).toEqual([{ used: 11 }])
+  })
+  it('stops everyone at 100 a day, and starts again the next day', async () => {
+    await db.exec('update private.second_reading_days set used = 99')
+    expect(await claim('s3')).toBe('ok')
+    expect(await claim('s3')).toBe('daily_limit')
+    await db.exec('update private.second_reading_days set day = day - 1; update private.second_reading_people set day = day - 1')
+    expect(await claim('s1')).toBe('ok')
   })
 })

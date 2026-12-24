@@ -4,9 +4,8 @@ import type { Analysis } from './types'
 /**
  * Anything that can read a reply. The app only depends on this interface.
  *
- * A later version may add an Amazon Nova Lite analyser that runs on the server.
- * It is not written and nothing here calls a model. If it is added, keep the
- * rules as the fallback, and check that every span it returns is really in the text.
+ * The rules are the only analyser. The optional second reading by a model (second.ts) is not one:
+ * it proposes sentences and the person decides, so it can never replace this result by itself.
  */
 export interface ReplyAnalyser {
   readonly id: string

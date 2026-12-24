@@ -48,6 +48,7 @@ describe('demo', () => {
       ['en', 'voice_only', 'NH-20418', '2027-01-12'],
       ['es', 'voice_only', '2026/00417', '2027-01-06'],
       ['en', 'written_open', 'BE-7731', null],
+      ['en', 'unclear', 'HL-5567', null],
     ])
   })
   it('hides organisations with fewer than 5 people, and is marked as sample data', async () => {
