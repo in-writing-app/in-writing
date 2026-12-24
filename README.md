@@ -98,6 +98,9 @@ accounts and no reply links outside the demo; cases stay in the person's browser
 - **Automatic (`npm test`):** reading rules, letters, dates, calendar file, the demo and browser
   stores, and the real migrations in an in-process Postgres (PGlite): who can read what, the
   door, the limits and the directory.
+- **Reading rules on 40 invented replies, frozen before measuring:** 23 of 40 verdicts right, with
+  the rules left as they were. Most misses are "unclear", which the person can correct. The author
+  of the rules wrote the replies, so this is not an independent test: `evaluacion/RESULT.md`.
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
 - **In a browser:** no sideways scrolling at 390 px, keyboard focus, text contrast (AA), and no
   movement when the person asks for reduced motion.
@@ -119,7 +122,7 @@ accounts and no reply links outside the demo; cases stay in the person's browser
 
 ## Known limits
 
-- The rules know common English and Spanish phrases. They will miss some; the person can correct
+- The rules know common English and Spanish phrases. They miss many (see Tests); the person can correct
   the result before the letter is written.
 - One person with several accounts could distort the directory. New accounts are closed for now;
   confirmed email addresses are needed before opening them.

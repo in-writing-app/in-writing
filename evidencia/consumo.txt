@@ -10,3 +10,5 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-24 08:35 UTC | despues de actualizar y probar la puerta | plan FREE | ACTIVE | 120.0  USD
 2026-12-24 08:36 UTC | despues de actualizar y probar la puerta | plan FREE | ACTIVE | 120.0  USD
 2026-12-24 08:37 UTC | fin del bloque D | plan FREE | ACTIVE | 120.0  USD
+2026-12-24 08:45 UTC | antes de medir Nova Lite | plan FREE | ACTIVE | 120.0  USD
+2026-12-24 08:47 UTC | despues de medir Nova Lite (41 llamadas) | plan FREE | ACTIVE | 120.0  USD

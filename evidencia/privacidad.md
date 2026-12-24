@@ -42,22 +42,23 @@ cambiada en el código) o **cambiar** (pendiente en el vídeo).
   página. Sí lo envía a la función que abre el enlace.
 - **Enlace de vista previa:** cualquiera que lo tenga abre la web y la demo. Los datos exigen cuenta.
 
-## Vídeo actual (`entrega-privada/in-writing-demo.mp4`)
+## Vídeo (segunda versión)
 
-| Frase exacta | Veredicto y corrección |
+| Frase exacta | Comprobación |
 |---|---|
-| "Your reason is never added unless you choose it." | Exacta |
-| "Save the case and keep its history. Here, it stays in this browser." | **Cambiar.** En la demo no se guarda: "In this demo, nothing is saved." |
-| "With enough shared results, people can see who really answers in writing. The entries shown here are sample data." | Exacta; mejor "at least 5 people" y "who answers", sin "really" |
-| "If it detects a deadline, follow-ups are never scheduled after it." | Exacta (pruebas de fechas) |
-| "It works in Spanish too, and drafts your reply in the language it detects." | Exacta |
-| "Built on AWS Amplify, with the Amplify skill." | Exacta (`uso-skill.txt`) |
+| "It never adds your reason unless you choose to." | Exacta: opción por defecto "Nothing about me" y pruebas de la carta (`npm test`) |
+| "They open a link, without an account, and answer in writing." | Exacta: `prueba-en-aws.txt` |
+| "The dates shown here are sample data." | Exacta: capturas de la demo, rotuladas "Invented example" |
+| "Amplify hosts the app, handles sign-in, and keeps each person's cases apart inside the database." | Exacta: seguridad por filas en `migrations/` y `prueba-en-aws.txt`. Separa a unos usuarios de otros, no de quien administra la app |
 
-El vídeo enseña la versión anterior, sin la puerta: hay que rehacerlo de todos modos.
+La primera versión del vídeo queda sustituida: enseñaba la app sin la puerta y decía que el
+historial se guardaba en el navegador, y en la demo no se guarda nada.
 
 ## Artículo
 
-No hay ningún borrador en esta carpeta, así que no lo he podido revisar. Frases seguras:
-"other users cannot read your case", "the reading runs on your device", "the demo keeps nothing".
+Frases exactas: "Other users cannot see them", "The app cannot verify who is answering",
+"without access to any table". Matices necesarios: el inicio de sesión protege los casos guardados
+en una cuenta (sin cuenta quedan en el navegador, sin cifrar), y la puerta sigue cerrada solo si la
+app reconoce que vuelven a pedir una llamada.
 Frases que no se deben usar: "only you can see it", "private", "anonymous", "encrypted",
 "verified answer", "we never store your data".
