@@ -1,0 +1,362 @@
+[
+ {
+  "id": "ind-en-01",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"Thanks for getting in touch. Our claims handlers deal with these cases verbally, so someone needs to talk it through with you on 0300 555 0142 before we can move forward.\"\n    }\n]",
+  "ms": 546,
+  "tokens": [
+   209,
+   64
+  ]
+ },
+ {
+  "id": "ind-en-02",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"To change your address you will have to come to the front desk with two forms of ID.\"\n    },\n    {\n        \"kind\": \"written\",\n        \"quote\": \"We're open 10 to 4, Monday to Thursday.\"\n    }\n]",
+  "ms": 394,
+  "tokens": [
+   203,
+   69
+  ]
+ },
+ {
+  "id": "ind-en-03",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Please upload the receipt through your online account\"\n    }\n]",
+  "ms": 357,
+  "tokens": [
+   187,
+   28
+  ]
+ },
+ {
+  "id": "ind-en-04",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"We tried your mobile twice this morning without success. Kindly keep your line free tomorrow between 9 and 11, as the engineer will try again.\"\n    }\n]",
+  "ms": 246,
+  "tokens": [
+   195,
+   50
+  ]
+ },
+ {
+  "id": "ind-en-05",
+  "raw": "[\n  {\n    \"kind\": \"voice\",\n    \"quote\": \"For anything about your policy, dial 0800 555 0199.\"\n  }\n]",
+  "ms": 264,
+  "tokens": [
+   195,
+   41
+  ]
+ },
+ {
+  "id": "ind-en-06",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Thank you for your message. We are looking into it and will get back to you in due course.\"\n    }\n]",
+  "ms": 269,
+  "tokens": [
+   185,
+   40
+  ]
+ },
+ {
+  "id": "ind-en-07",
+  "raw": "[\n    {\"kind\": \"written\", \"quote\": \"You can send the signed form by post to Records, PO Box 412, Leeds. It must reach us by 18 December 2026 or the application will lapse.\"}\n]",
+  "ms": 330,
+  "tokens": [
+   204,
+   55
+  ]
+ },
+ {
+  "id": "ind-en-08",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"I'm afraid I can't discuss test results in an email. The nurse will phone you on Thursday, so please make sure you can pick up.\"\n    }\n]",
+  "ms": 330,
+  "tokens": [
+   196,
+   51
+  ]
+ },
+ {
+  "id": "ind-en-09",
+  "raw": "[{\"kind\": \"written\", \"quote\": \"If it's easier, just text the word REPAIR and your postcode to 60555 and we'll book the visit for you.\"}]",
+  "ms": 272,
+  "tokens": [
+   196,
+   44
+  ]
+ },
+ {
+  "id": "ind-en-10",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"The next step is a short video assessment with one of our advisers. Choose a slot using the link in your invitation.\"\n    }\n]",
+  "ms": 314,
+  "tokens": [
+   188,
+   43
+  ]
+ },
+ {
+  "id": "ind-en-11",
+  "raw": "[\n    {\"kind\": \"written\", \"quote\": \"If you disagree, reply to this email within 14 days telling us why.\"}\n]",
+  "ms": 358,
+  "tokens": [
+   194,
+   32
+  ]
+ },
+ {
+  "id": "ind-en-12",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"The team on the helpline will be glad to go over the bill with you.\"\n    }\n]",
+  "ms": 239,
+  "tokens": [
+   188,
+   36
+  ]
+ },
+ {
+  "id": "ind-en-13",
+  "raw": "[\n    {\"kind\": \"written\", \"quote\": \"Please quote reference HX-20418 in all future correspondence.\"},\n    {\"kind\": \"written\", \"quote\": \"Your file is with the assessment team.\"}\n]",
+  "ms": 292,
+  "tokens": [
+   188,
+   50
+  ]
+ },
+ {
+  "id": "ind-en-14",
+  "raw": "[\n    {\"kind\": \"voice\", \"quote\": \"speak to an agent on 0345 555 0170\"},\n    {\"kind\": \"written\", \"quote\": \"fill in the enquiry form on our site\"}\n]",
+  "ms": 275,
+  "tokens": [
+   200,
+   54
+  ]
+ },
+ {
+  "id": "ind-en-15",
+  "raw": "[\n    {\"kind\": \"voice\", \"quote\": \"Reception can only take bookings over the telephone.\"},\n]",
+  "ms": 298,
+  "tokens": [
+   185,
+   24
+  ]
+ },
+ {
+  "id": "ind-en-16",
+  "raw": "[\n    {\n        \"kind\": \"closed\",\n        \"quote\": \"We no longer accept documents by fax.\"\n    },\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Scan them and attach them to your reply instead.\"\n    }\n]",
+  "ms": 443,
+  "tokens": [
+   182,
+   53
+  ]
+ },
+ {
+  "id": "ind-en-17",
+  "raw": "[{\"kind\": \"written\", \"quote\": \"A manager would like to have a conversation with you about this. Let us know by email which afternoon you are free for the call.\"}]",
+  "ms": 263,
+  "tokens": [
+   191,
+   39
+  ]
+ },
+ {
+  "id": "ind-en-18",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Your landlord's agent has been informed. No action is needed from you at present.\"\n    }\n]",
+  "ms": 232,
+  "tokens": [
+   182,
+   37
+  ]
+ },
+ {
+  "id": "ind-en-19",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"Because of data protection we have to verify you by voice.\"\n    },\n    {\n        \"kind\": \"closed\",\n        \"quote\": \"Until that is done, we cannot release the payment.\"\n    }\n]",
+  "ms": 323,
+  "tokens": [
+   200,
+   58
+  ]
+ },
+ {
+  "id": "ind-en-20",
+  "raw": "[{\"kind\": \"written\", \"quote\": \"Hi, sorry about the mix-up! Drop me a line here with the order number and I'll sort out a replacement.\"}]",
+  "ms": 304,
+  "tokens": [
+   191,
+   39
+  ]
+ },
+ {
+  "id": "ind-es-01",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"Buenas tardes: Para tramitar la baja es necesario que hable con el departamento de retención en el 900 555 014.\"\n    },\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Un saludo.\"\n    }\n]",
+  "ms": 344,
+  "tokens": [
+   204,
+   75
+  ]
+ },
+ {
+  "id": "ind-es-02",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Le responderemos en un plazo máximo de treinta días.\"\n    }\n]",
+  "ms": 313,
+  "tokens": [
+   181,
+   30
+  ]
+ },
+ {
+  "id": "ind-es-03",
+  "raw": "[{\"kind\": \"written\", \"quote\": \"Puede aportar la documentaci\\u00f3n que falta a trav\\u00e9s de la sede electr\\u00f3nica hasta el 21 de diciembre de 2026.\"}]",
+  "ms": 601,
+  "tokens": [
+   190,
+   61
+  ]
+ },
+ {
+  "id": "ind-es-04",
+  "raw": "[\n    {\"kind\": \"voice\", \"quote\": \"No atendemos incidencias por correo. Acérquese a su oficina más cercana con el DNI y le ayudarán.\"}\n]",
+  "ms": 327,
+  "tokens": [
+   190,
+   41
+  ]
+ },
+ {
+  "id": "ind-es-05",
+  "raw": "[{\"kind\": \"voice\", \"quote\": \"El t\\u00e9cnico se ponerse en contacto con usted por tel\\u00e9fono en los pr\\u00f3ximos d\\u00edas. Est\\u00e9 pendiente, por favor.\"}]",
+  "ms": 416,
+  "tokens": [
+   187,
+   70
+  ]
+ },
+ {
+  "id": "ind-es-06",
+  "raw": "[{\"kind\": \"written\", \"quote\": \"Hola, mándanos una foto de la aver\\u00eda respondiendo a este correo y te decimos si entra en garant\\u00eda.\"}]",
+  "ms": 413,
+  "tokens": [
+   191,
+   49
+  ]
+ },
+ {
+  "id": "ind-es-07",
+  "raw": "[\n    {\"kind\": \"closed\", \"quote\": \"Esta direcci\\u00f3n es solo de env\\u00edo y nadie lee las respuestas.\"},\n    {\"kind\": \"voice\", \"quote\": \"Si tiene dudas, marque el 910 555 087.\"}\n]",
+  "ms": 403,
+  "tokens": [
+   195,
+   70
+  ]
+ },
+ {
+  "id": "ind-es-08",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Puede consultar el estado con el número de expediente 2026/7741.\"\n    }\n]",
+  "ms": 455,
+  "tokens": [
+   194,
+   40
+  ]
+ },
+ {
+  "id": "ind-es-09",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"La cita previa se saca únicamente de viva voz, llamando a centralita de 8 a 10.\"\n    }\n]",
+  "ms": 388,
+  "tokens": [
+   188,
+   43
+  ]
+ },
+ {
+  "id": "ind-es-10",
+  "raw": "[\n    {\"kind\": \"written\", \"quote\": \"Si lo prefiere, puede escribirnos por WhatsApp al 600 555 021;\"},\n    {\"kind\": \"written\", \"quote\": \"también atendemos en el 955 555 030.\"}\n]",
+  "ms": 386,
+  "tokens": [
+   205,
+   68
+  ]
+ },
+ {
+  "id": "ind-es-11",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"¿A qu\\u00e9 hora le viene bien que le telefoneemos?\"\n    }\n]",
+  "ms": 283,
+  "tokens": [
+   200,
+   37
+  ]
+ },
+ {
+  "id": "ind-es-12",
+  "raw": "[{\"kind\": \"written\", \"quote\": \"Rellene el impreso adjunto y rem\\u00edtalo por correo postal a la calle Inventada, 12, 28000 Madrid.\"}]",
+  "ms": 472,
+  "tokens": [
+   196,
+   48
+  ]
+ },
+ {
+  "id": "ind-es-13",
+  "raw": "[\n    {\"kind\": \"closed\", \"quote\": \"El formulario web est\\u00e1 fuera de servicio hasta nuevo aviso.\"},\n    {\"kind\": \"voice\", \"quote\": \"Mientras tanto, las gestiones se hacen en ventanilla.\"}\n]",
+  "ms": 388,
+  "tokens": [
+   188,
+   58
+  ]
+ },
+ {
+  "id": "ind-es-14",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Dispone de diez días hábiles para presentar alegaciones por escrito en este mismo buzón.\"\n    }\n]",
+  "ms": 307,
+  "tokens": [
+   199,
+   40
+  ]
+ },
+ {
+  "id": "ind-es-15",
+  "raw": "[\n    {\n        \"kind\": \"voice\",\n        \"quote\": \"Para seguir con el proceso haremos una entrevista de unos veinte minutos por Teams.\"\n    },\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Le enviaremos la invitación.\"\n    }\n]",
+  "ms": 382,
+  "tokens": [
+   186,
+   57
+  ]
+ },
+ {
+  "id": "ind-es-16",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Gracias por su paciencia. Seguimos revisando el caso con el proveedor.\"\n    }\n]",
+  "ms": 413,
+  "tokens": [
+   182,
+   37
+  ]
+ },
+ {
+  "id": "ind-es-17",
+  "raw": "[\n    {\"kind\": \"voice\", \"quote\": \"El doctor prefiere explicarle los resultados cara a cara. Pida hora en el mostrador antes del 15 de diciembre de 2026.\"},\n]",
+  "ms": 276,
+  "tokens": [
+   196,
+   46
+  ]
+ },
+ {
+  "id": "ind-es-18",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"envíe el justificante desde su área de cliente\"\n    }\n]",
+  "ms": 371,
+  "tokens": [
+   193,
+   31
+  ]
+ },
+ {
+  "id": "ind-es-19",
+  "raw": "[\n    {\"kind\": \"voice\", \"quote\": \"Un gestor se la dar\\u00e1 en cuanto contacte con nosotros en el 902 555 066.\"},\n    {\"kind\": \"closed\", \"quote\": \"Por seguridad no podemos facilitar esa informaci\\u00f3n por escrito.\"}\n]",
+  "ms": 423,
+  "tokens": [
+   200,
+   75
+  ]
+ },
+ {
+  "id": "ind-es-20",
+  "raw": "[\n    {\n        \"kind\": \"written\",\n        \"quote\": \"Hola: nos falta el número de cliente. Contéstanos con ese dato antes del viernes y seguimos adelante.\"\n    }\n]",
+  "ms": 409,
+  "tokens": [
+   189,
+   44
+  ]
+ }
+]

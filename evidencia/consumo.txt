@@ -14,3 +14,5 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-24 08:47 UTC | despues de medir Nova Lite (41 llamadas) | plan FREE | ACTIVE | 120.0  USD
 2026-12-24 08:57 UTC | antes de integrar Nova Lite (bloque 2) | plan FREE | ACTIVE | 120.0  USD
 2026-12-24 09:01 UTC | antes de grabar la respuesta de ejemplo | plan FREE | ACTIVE | 120.0  USD
+2026-12-24 09:02 UTC | antes de medir reglas + Nova (40 llamadas) | plan FREE | ACTIVE | 120.0  USD
+2026-12-24 09:03 UTC | despues de medir reglas + Nova | plan FREE | ACTIVE | 120.0  USD
