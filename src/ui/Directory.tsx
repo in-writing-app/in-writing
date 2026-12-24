@@ -48,7 +48,7 @@ export function Directory({ store }: { store: CaseStore }) {
           </table>
         )}
         <p className="small">
-          An organisation appears only when at least {MIN_PEOPLE} different people have shared a case, and each person counts once. We show ranges instead of exact numbers, and we update them at most once a week, so nobody can work out one person’s case. “Typical wait” is the median, rounded up to whole weeks. These are reports from users, which we do not check.
+          An organisation appears only when at least {MIN_PEOPLE} different people have shared a case, and each person counts once. We show ranges instead of exact numbers, and we update them at most once a week, which makes it hard to work out one person’s case. “Typical wait” is the median, rounded up to whole weeks. These are reports from users, which we do not check.
         </p>
       </section>
     </>

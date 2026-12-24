@@ -183,7 +183,7 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
       <section className="panel">
         {asking ? (
           <div role="group" aria-label="Delete this case">
-            <p>Delete this case and its history? You cannot undo this.</p>
+            <p>Delete this case and its history? You cannot undo this.{c.shareOutcome && ' It leaves the directory at its next weekly update.'}</p>
             <div className="actions">
               <button
                 type="button"

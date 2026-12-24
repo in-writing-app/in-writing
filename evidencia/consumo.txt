@@ -6,3 +6,4 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-23 23:32 UTC | antes de las pruebas de borrar y compartir | plan FREE | ACTIVE | 120.0  USD
 2026-12-23 23:34 UTC | tras probar borrar y compartir en la web | plan FREE | ACTIVE | 120.0  USD
 2026-12-23 23:35 UTC | origen de los 20 USD: actividad de AWS "Deploy a full-stack web app with AWS Amplify", COMPLETED 22:07 UTC, recompensa 20 USD (comprobado con aws freetier get-account-activity)
+2026-12-24 08:27 UTC | antes de actualizar la vista previa (bloque D) | plan FREE | ACTIVE | 120.0  USD

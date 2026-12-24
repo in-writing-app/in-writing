@@ -12,9 +12,15 @@ The skill documents the lint as advisory: a lint that could not run does not fai
   documents for public counts over private rows.
 - Primary keys on both tables; every foreign key has an index.
 
-Low-severity limits, to settle before opening sign-up:
-- An owner can add extra rows to the history of their own case through the API.
-- One person with 3 accounts could put false data in the directory.
-- Someone watching the totals before and after a new shared case could infer that case's outcome.
-- There is no limit on how many cases an account can create.
-- The operator of the backend can read stored cases: say "other users", not "only you".
+Low-severity limits found on 23 December, and where they stand after the 24 December migrations:
+- Extra history rows by the owner: closed. Only a trigger writes history (test: "forged history").
+- One person with 3 accounts could falsify the directory: reduced, not closed. It now takes 5
+  accounts. Sign-up is closed; confirmed email addresses are needed before opening it.
+- Comparing totals before and after a new case: reduced, not closed. 5 people, ranges and a
+  weekly copy. Comparing one week with the next may still reveal a little.
+- No limit on cases per account: closed. 200 cases, 200 history entries per case.
+- The operator can read stored cases: still true. The app says "other users", not "only you".
+New on 24 December:
+- Reply links: nobody checks who answers. The page's own reading of "this asks for a call" is
+  sent by the browser of whoever answers, so it is not proof of anything.
+- The check that stops the private reason being shared only catches a word-for-word copy.

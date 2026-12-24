@@ -111,7 +111,10 @@ accounts and no reply links outside the demo; cases stay in the person's browser
 - **With an account:** cases, letters and answers are stored in Postgres on AWS (Stockholm).
   Other users cannot read them. **Whoever runs the app can.** They are not end-to-end encrypted.
 - Deleting a case deletes its history and reply links at once. Database backups can keep a copy
-  for about 1 more day.
+  for about 1 more day. If the case counted in the directory, its anonymous share of the totals
+  stays until the next weekly update.
+- The database keeps a technical log for 7 days, for errors, slow operations and schema changes.
+  The entries we checked held no letters or email addresses. A slow operation could include some.
 - No analytics, no advertising, no AI model, and no other company's scripts or fonts.
 
 ## Known limits
