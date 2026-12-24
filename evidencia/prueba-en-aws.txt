@@ -88,3 +88,64 @@ borrado inwriting-test-ben@example.com
 borrado inwriting-test-cleo@example.com
 usuarios que quedan: 0
 TOTAL 34 OK, 0 fallos
+
+== Tercera prueba, 24-dic: enlace de respuesta de extremo a extremo (2 usuarios inventados, ya borrados) ==
+OK    entra inwriting-test-ana
+OK    entra inwriting-test-ben
+OK    entra en la web
+OK    guarda el caso
+OK    empieza cerrada
+OK    crea el enlace
+OK    el enlace apunta a esta web y lleva 256 bits
+OK    la organizacion lo abre sin cuenta
+OK    no ve la carta, ni el correo de la persona
+OK    respuesta enviada
+OK    segunda respuesta rechazada  ["answered"]
+OK    el enlace usado lo dice al volver a abrirlo
+OK    la puerta aparece abierta
+OK    la respuesta esta en el caso
+OK    HTML y enlaces inertes
+OK    estado e historial en la base  [{"status":"answered","answered_on":"2026-12-24","case_events":[{"status":"draft","happened_on":"2026-12-24"},{"status":"sent","happened_on":"2026-12-24"},{"status":"answered","happened_on":"2026-12-24"}]}]
+OK    registro de contacto
+OK    segundo caso  [201]
+OK    rechaza compartir el motivo
+OK    rechaza compartir un correo
+OK    otra persona no puede crear enlace en este caso
+OK    enlace por API  [200]
+OK    anon ve solo 4 campos  [[{"state":"open","shared_text":"Please answer in writing.","lang":"en","expires_on":"2027-01-23"}]]
+OK    codigo inventado no abre
+OK    avisa a la organizacion de que pide llamar
+OK    pedir una llamada no abre la puerta  [sent]
+OK    otra persona no puede retirarlo
+OK    retirar
+OK    retirado: ni se abre ni acepta respuesta
+OK    anon sin acceso a cases
+OK    anon sin acceso a case_events
+OK    anon sin acceso a reply_links
+OK    anon no crea enlaces
+OK    anon sin directorio
+OK    otra persona no ve enlaces ni casos
+OK    la huella del codigo no se puede leer
+OK    no se puede escribir en reply_links
+OK    no se puede falsear el historial
+OK    tope de 200 casos  [400]
+OK    directorio vacio con menos de 5 personas
+OK    borra desde la web
+OK    sus enlaces tambien
+OK    el enlace borrado no se abre
+OK    demo en la web publicada: registro con dias
+OK    390 px #/demo
+OK    390 px #/demo/cases/sample-surgery
+OK    sin errores de consola
+borrado inwriting-test-ana
+borrado inwriting-test-ben
+usuarios que quedan: 0
+TOTAL 47 OK, 0 fallos
+Notas:
+- Dos pasadas anteriores tuvieron fallos del guion de prueba, no de la app: una mandaba un ataque
+  <img onerror> que el cortafuegos de Amplify corta antes de llegar a la app (403), y otra pulsaba
+  "Delete this case" antes de que cargara la pagina.
+- Consecuencia real: una respuesta que contenga codigo con pinta de ataque no se puede enviar. La
+  pagina avisa y conserva el texto. Textos normales de hasta 48.000 caracteres si pasan.
+- Sin probar en AWS: el directorio con 5 personas y la caducidad a los 30 dias (si en las pruebas
+  automaticas, con la misma base de datos simulada en local).
