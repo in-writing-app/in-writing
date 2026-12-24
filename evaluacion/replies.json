@@ -1,0 +1,402 @@
+[
+ {
+  "id": "en-01",
+  "lang": "en",
+  "text": "Hi, thanks for getting in touch. To move your appointment, just give reception a ring any weekday morning.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-02",
+  "lang": "en",
+  "text": "This mailbox is not monitored. For anything about your prescription, phone the pharmacy team on 0100 555 0101.",
+  "voice": true,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-03",
+  "lang": "en",
+  "text": "Thanks for your message. You can change your booking by replying to this email with two dates that suit you.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "en-04",
+  "lang": "en",
+  "text": "We need a copy of your tenancy agreement. Please upload it through your online account by 14 January 2027.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": true,
+  "verdict": "written_open"
+ },
+ {
+  "id": "en-05",
+  "lang": "en",
+  "text": "Your application is on hold. One of our advisers needs to speak with you before we can take it any further.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-06",
+  "lang": "en",
+  "text": "You must attend in person at the Marlow Street office no later than 9 January 2027, or your claim will be closed.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": true,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-07",
+  "lang": "en",
+  "text": "You can call us on 0100 555 0102 or, if you prefer, write to repairs@example.com and we will arrange a visit.",
+  "voice": true,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "en-08",
+  "lang": "en",
+  "text": "We have received your complaint and passed it to the team concerned. Someone will look into it shortly.",
+  "voice": false,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "unclear"
+ },
+ {
+  "id": "en-09",
+  "lang": "en",
+  "text": "Please do not reply to this message. Replies are sent to an unattended inbox and will be deleted.",
+  "voice": false,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "unclear"
+ },
+ {
+  "id": "en-10",
+  "lang": "en",
+  "text": "For security reasons we can't discuss accounts in writing. Our lines are open from 8 to 6, Monday to Friday.",
+  "voice": true,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-11",
+  "lang": "en",
+  "text": "I tried to reach you twice today but got no answer. Could you let me have a good time to talk?",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-12",
+  "lang": "en",
+  "text": "If you are deaf or find the phone difficult, text us on 0100 555 0103 and a member of staff will text you back.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "en-13",
+  "lang": "en",
+  "text": "Send the signed form to Records, 4 Weir Lane, Thornby, within 14 days of the date of this letter.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": true,
+  "verdict": "written_open"
+ },
+ {
+  "id": "en-14",
+  "lang": "en",
+  "text": "New patients register at the front desk. Bring proof of address and we will do the rest while you wait.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-15",
+  "lang": "en",
+  "text": "We no longer accept requests by letter or fax. Ring the bookings line and choose option 2.",
+  "voice": true,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-16",
+  "lang": "en",
+  "text": "No need to call. Everything can be done using the contact form on our website, and we reply within two working days.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "en-17",
+  "lang": "en",
+  "text": "Your place will be offered to someone else unless you telephone us before noon on Friday 8 January 2027.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": true,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-18",
+  "lang": "en",
+  "text": "Your request has been approved. The new card will arrive by post in about a week. You do not need to do anything.",
+  "voice": false,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "unclear"
+ },
+ {
+  "id": "en-19",
+  "lang": "en",
+  "text": "A video consultation has been set up for you on Tuesday at 3pm. The doctor will ask you some questions about your symptoms.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "en-20",
+  "lang": "en",
+  "text": "We have closed our web chat, but you can still email the benefits team at benefits@example.org and they will answer there.",
+  "voice": false,
+  "written": true,
+  "closed": true,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-21",
+  "lang": "es",
+  "text": "Buenos días. Para cambiar la cita tiene que llamar al centro de salud a partir de las ocho.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-22",
+  "lang": "es",
+  "text": "Este buzón no admite respuestas. Si tiene alguna duda, póngase en contacto con nosotros en el 900 555 010.",
+  "voice": true,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-23",
+  "lang": "es",
+  "text": "Gracias por escribirnos. Conteste a este mismo correo con su número de expediente y se lo tramitamos.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-24",
+  "lang": "es",
+  "text": "Debe aportar el certificado a través de la sede electrónica antes del 15 de enero de 2027.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": true,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-25",
+  "lang": "es",
+  "text": "Es necesario que se persone en nuestras oficinas con el original y una fotocopia del documento.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-26",
+  "lang": "es",
+  "text": "Tiene diez días hábiles para pedir cita por teléfono. Pasado ese plazo, se archivará su solicitud.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": true,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-27",
+  "lang": "es",
+  "text": "Puede llamarnos por la mañana o escribirnos a citas@example.com, lo que le resulte más cómodo.",
+  "voice": true,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-28",
+  "lang": "es",
+  "text": "Hemos registrado su reclamación. Le informaremos cuando haya novedades.",
+  "voice": false,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "unclear"
+ },
+ {
+  "id": "es-29",
+  "lang": "es",
+  "text": "Mensaje automático: por favor, no responda a este correo, ya que nadie lo lee.",
+  "voice": false,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "unclear"
+ },
+ {
+  "id": "es-30",
+  "lang": "es",
+  "text": "Por protección de datos no damos información por correo electrónico. Un gestor le atenderá en el teléfono habitual.",
+  "voice": true,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-31",
+  "lang": "es",
+  "text": "Te hemos llamado y no contestabas. Dinos a qué hora te viene bien que hablemos.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-32",
+  "lang": "es",
+  "text": "Si no puede hablar por teléfono, mándenos un WhatsApp al 600 555 011 y le contestamos por ahí.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-33",
+  "lang": "es",
+  "text": "Envíe la hoja firmada por correo postal a la calle del Molino, 7, Villarreda, en un plazo de 20 días.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": true,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-34",
+  "lang": "es",
+  "text": "Pásese por ventanilla cualquier día de nueve a dos y le damos el alta en el momento.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-35",
+  "lang": "es",
+  "text": "Ya no gestionamos citas por la web. Las citas se dan únicamente por vía telefónica.",
+  "voice": true,
+  "written": false,
+  "closed": true,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-36",
+  "lang": "es",
+  "text": "No hace falta que llame ni que venga: rellene el formulario de contacto y recibirá la respuesta por escrito.",
+  "voice": false,
+  "written": true,
+  "closed": false,
+  "deadline": false,
+  "verdict": "written_open"
+ },
+ {
+  "id": "es-37",
+  "lang": "es",
+  "text": "Si no nos telefonea antes del 11 de enero de 2027, daremos la plaza a la siguiente persona de la lista.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": true,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-38",
+  "lang": "es",
+  "text": "Su solicitud ha sido aceptada. Recibirá la tarjeta en casa la semana que viene.",
+  "voice": false,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "unclear"
+ },
+ {
+  "id": "es-39",
+  "lang": "es",
+  "text": "El especialista le hará una videollamada el martes a las 15:00. Esté pendiente del móvil.",
+  "voice": true,
+  "written": false,
+  "closed": false,
+  "deadline": false,
+  "verdict": "voice_only"
+ },
+ {
+  "id": "es-40",
+  "lang": "es",
+  "text": "El chat ya no está disponible, pero puede escribir a ayudas@example.org y le responderemos por ese medio.",
+  "voice": false,
+  "written": true,
+  "closed": true,
+  "deadline": false,
+  "verdict": "written_open"
+ }
+]
