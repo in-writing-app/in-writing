@@ -1,0 +1,719 @@
+[
+ {
+  "id": "ind-en-01",
+  "lang": "en",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 98,
+    "end": 105,
+    "text": "to talk"
+   },
+   {
+    "kind": "voice",
+    "start": 126,
+    "end": 142,
+    "text": "on 0300 555 0142"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Our claims handlers deal with these cases verbally, so someone needs to talk it through with you on 0300 555 0142 before we can move forward."
+ },
+ {
+  "id": "ind-en-02",
+  "lang": "en",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 47,
+    "end": 69,
+    "text": "come to the front desk"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "To change your address you will have to come to the front desk with two forms of ID."
+ },
+ {
+  "id": "ind-en-03",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 39,
+    "end": 85,
+    "text": "upload the receipt through your online account"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Please upload the receipt through your online account and we will process the refund from there."
+ },
+ {
+  "id": "ind-en-04",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-en-05",
+  "lang": "en",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "closed",
+    "start": 20,
+    "end": 27,
+    "text": "mailbox"
+   },
+   {
+    "kind": "voice",
+    "start": 78,
+    "end": 96,
+    "text": "dial 0800 555 0199"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "For anything about your policy, dial 0800 555 0199."
+ },
+ {
+  "id": "ind-en-06",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-en-07",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 8,
+    "end": 59,
+    "text": "send the signed form by post to Records, PO Box 412"
+   },
+   {
+    "kind": "deadline",
+    "start": 85,
+    "end": 104,
+    "text": "by 18 December 2026"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-18",
+  "quote": "You can send the signed form by post to Records, PO Box 412, Leeds."
+ },
+ {
+  "id": "ind-en-08",
+  "lang": "en",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "closed",
+    "start": 46,
+    "end": 51,
+    "text": "email"
+   },
+   {
+    "kind": "voice",
+    "start": 63,
+    "end": 73,
+    "text": "will phone"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "The nurse will phone you on Thursday, so please make sure you can pick up."
+ },
+ {
+  "id": "ind-en-09",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-en-10",
+  "lang": "en",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 25,
+    "end": 41,
+    "text": "video assessment"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "The next step is a short video assessment with one of our advisers."
+ },
+ {
+  "id": "ind-en-11",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 81,
+    "end": 100,
+    "text": "reply to this email"
+   },
+   {
+    "kind": "deadline",
+    "start": 101,
+    "end": 115,
+    "text": "within 14 days"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-15",
+  "quote": "If you disagree, reply to this email within 14 days telling us why."
+ },
+ {
+  "id": "ind-en-12",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 4,
+    "end": 12,
+    "text": "web chat"
+   },
+   {
+    "kind": "voice",
+    "start": 40,
+    "end": 55,
+    "text": "on the helpline"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Our web chat has been retired."
+ },
+ {
+  "id": "ind-en-13",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [
+   {
+    "kind": "reference",
+    "start": 23,
+    "end": 31,
+    "text": "HX-20418"
+   }
+  ],
+  "reference": "HX-20418",
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-en-14",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 26,
+    "end": 43,
+    "text": "speak to an agent"
+   },
+   {
+    "kind": "voice",
+    "start": 44,
+    "end": 60,
+    "text": "on 0345 555 0170"
+   },
+   {
+    "kind": "written",
+    "start": 77,
+    "end": 89,
+    "text": "enquiry form"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Whichever suits you best: speak to an agent on 0345 555 0170, or fill in the enquiry form on our site."
+ },
+ {
+  "id": "ind-en-15",
+  "lang": "en",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 82,
+    "end": 100,
+    "text": "over the telephone"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Reception can only take bookings over the telephone."
+ },
+ {
+  "id": "ind-en-16",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [
+   {
+    "kind": "closed",
+    "start": 33,
+    "end": 36,
+    "text": "fax"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "We no longer accept documents by fax."
+ },
+ {
+  "id": "ind-en-17",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 24,
+    "end": 48,
+    "text": "have a conversation with"
+   },
+   {
+    "kind": "written",
+    "start": 77,
+    "end": 85,
+    "text": "by email"
+   },
+   {
+    "kind": "voice",
+    "start": 115,
+    "end": 127,
+    "text": "for the call"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Let us know by email which afternoon you are free for the call."
+ },
+ {
+  "id": "ind-en-18",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-en-19",
+  "lang": "en",
+  "verdict": "unclear",
+  "spans": [
+   {
+    "kind": "deadline",
+    "start": 119,
+    "end": 141,
+    "text": "until 11 December 2026"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-11",
+  "quote": null
+ },
+ {
+  "id": "ind-en-20",
+  "lang": "en",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 28,
+    "end": 42,
+    "text": "Drop me a line"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Drop me a line here with the order number and I'll sort out a replacement."
+ },
+ {
+  "id": "ind-es-01",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 54,
+    "end": 66,
+    "text": "hable con el"
+   },
+   {
+    "kind": "voice",
+    "start": 93,
+    "end": 110,
+    "text": "en el 900 555 014"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Para tramitar la baja es necesario que hable con el departamento de retención en el 900 555 014."
+ },
+ {
+  "id": "ind-es-02",
+  "lang": "es",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-es-03",
+  "lang": "es",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 56,
+    "end": 72,
+    "text": "sede electrónica"
+   },
+   {
+    "kind": "deadline",
+    "start": 73,
+    "end": 105,
+    "text": "hasta el 21 de diciembre de 2026"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-21",
+  "quote": "Puede aportar la documentación que falta a través de la sede electrónica hasta el 21 de diciembre de 2026."
+ },
+ {
+  "id": "ind-es-04",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "closed",
+    "start": 25,
+    "end": 35,
+    "text": "por correo"
+   },
+   {
+    "kind": "voice",
+    "start": 37,
+    "end": 46,
+    "text": "Acérquese"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Acérquese a su oficina más cercana con el DNI y le ayudarán."
+ },
+ {
+  "id": "ind-es-05",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 43,
+    "end": 55,
+    "text": "por teléfono"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "El técnico se pondrá en contacto con usted por teléfono en los próximos días."
+ },
+ {
+  "id": "ind-es-06",
+  "lang": "es",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 37,
+    "end": 63,
+    "text": "respondiendo a este correo"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Hola, mándanos una foto de la avería respondiendo a este correo y te decimos si entra en garantía."
+ },
+ {
+  "id": "ind-es-07",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 76,
+    "end": 97,
+    "text": "marque el 910 555 087"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Si tiene dudas, marque el 910 555 087."
+ },
+ {
+  "id": "ind-es-08",
+  "lang": "es",
+  "verdict": "unclear",
+  "spans": [
+   {
+    "kind": "reference",
+    "start": 97,
+    "end": 106,
+    "text": "2026/7741"
+   }
+  ],
+  "reference": "2026/7741",
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-es-09",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 3,
+    "end": 14,
+    "text": "cita previa"
+   },
+   {
+    "kind": "voice",
+    "start": 47,
+    "end": 55,
+    "text": "llamando"
+   },
+   {
+    "kind": "voice",
+    "start": 58,
+    "end": 68,
+    "text": "centralita"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "La cita previa se saca únicamente de viva voz, llamando a centralita de 8 a 10."
+ },
+ {
+  "id": "ind-es-10",
+  "lang": "es",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 22,
+    "end": 33,
+    "text": "escribirnos"
+   },
+   {
+    "kind": "written",
+    "start": 34,
+    "end": 46,
+    "text": "por WhatsApp"
+   },
+   {
+    "kind": "voice",
+    "start": 81,
+    "end": 98,
+    "text": "en el 955 555 030"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Si lo prefiere, puede escribirnos por WhatsApp al 600 555 021; también atendemos en el 955 555 030."
+ },
+ {
+  "id": "ind-es-11",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 141,
+    "end": 153,
+    "text": "telefoneemos"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "¿A qué hora le viene bien que le telefoneemos?"
+ },
+ {
+  "id": "ind-es-12",
+  "lang": "es",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 38,
+    "end": 55,
+    "text": "por correo postal"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Rellene el impreso adjunto y remítalo por correo postal a la calle Inventada, 12, 28000 Madrid."
+ },
+ {
+  "id": "ind-es-13",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "closed",
+    "start": 3,
+    "end": 17,
+    "text": "formulario web"
+   },
+   {
+    "kind": "voice",
+    "start": 99,
+    "end": 112,
+    "text": "en ventanilla"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Mientras tanto, las gestiones se hacen en ventanilla."
+ },
+ {
+  "id": "ind-es-14",
+  "lang": "es",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "deadline",
+    "start": 57,
+    "end": 85,
+    "text": "Dispone de diez días hábiles"
+   },
+   {
+    "kind": "written",
+    "start": 113,
+    "end": 124,
+    "text": "por escrito"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-15",
+  "quote": "Dispone de diez días hábiles para presentar alegaciones por escrito en este mismo buzón."
+ },
+ {
+  "id": "ind-es-15",
+  "lang": "es",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-es-16",
+  "lang": "es",
+  "verdict": "unclear",
+  "spans": [],
+  "reference": null,
+  "deadline": null,
+  "quote": null
+ },
+ {
+  "id": "ind-es-17",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "voice",
+    "start": 68,
+    "end": 83,
+    "text": "en el mostrador"
+   },
+   {
+    "kind": "deadline",
+    "start": 84,
+    "end": 117,
+    "text": "antes del 15 de diciembre de 2026"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-14",
+  "quote": "Pida hora en el mostrador antes del 15 de diciembre de 2026."
+ },
+ {
+  "id": "ind-es-18",
+  "lang": "es",
+  "verdict": "written_open",
+  "spans": [
+   {
+    "kind": "written",
+    "start": 41,
+    "end": 87,
+    "text": "envíe el justificante desde su área de cliente"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Ya no hace falta que venga a la oficina: envíe el justificante desde su área de cliente y lo damos por resuelto."
+ },
+ {
+  "id": "ind-es-19",
+  "lang": "es",
+  "verdict": "voice_only",
+  "spans": [
+   {
+    "kind": "closed",
+    "start": 51,
+    "end": 62,
+    "text": "por escrito"
+   },
+   {
+    "kind": "voice",
+    "start": 117,
+    "end": 134,
+    "text": "en el 902 555 066"
+   }
+  ],
+  "reference": null,
+  "deadline": null,
+  "quote": "Un gestor se la dará en cuanto contacte con nosotros en el 902 555 066."
+ },
+ {
+  "id": "ind-es-20",
+  "lang": "es",
+  "verdict": "unclear",
+  "spans": [
+   {
+    "kind": "deadline",
+    "start": 63,
+    "end": 80,
+    "text": "antes del viernes"
+   }
+  ],
+  "reference": null,
+  "deadline": "2026-12-03",
+  "quote": null
+ }
+]

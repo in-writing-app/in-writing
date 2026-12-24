@@ -3,6 +3,7 @@ import { formatDate } from '../core/dates'
 import { toIcs } from '../core/ics'
 import { COMPLAINT_DAYS, REMINDER_DAYS, type Step, type StepKind } from '../core/schedule'
 import type { Span, SpanKind, Verdict } from '../core/types'
+import { wholeRequests } from './marks'
 
 const KIND_LABEL: Record<SpanKind, string> = {
   voice: 'asks for your voice',
@@ -15,7 +16,7 @@ const KIND_LABEL: Record<SpanKind, string> = {
 export function MarkedText({ text, spans }: { text: string; spans: Span[] }) {
   const out: ReactNode[] = []
   let at = 0
-  for (const s of spans) {
+  for (const s of wholeRequests(text, spans)) {
     out.push(text.slice(at, s.start))
     out.push(
       <mark key={s.start} className={`mark ${s.kind}`}>
