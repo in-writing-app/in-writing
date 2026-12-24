@@ -15,6 +15,9 @@ describe('checking what the model says', () => {
     const got = checkProposals('```json\n' + json(['voice', 'over a quick chat with Reception'], ['written', 'write to help@fake.example'], ['verdict', 'Bookings']) + '\n```', text)
     expect(got).toEqual([{ kind: 'voice', start: 16, end: 48, text: 'over a quick chat with Reception' }])
   })
+  it('throws away “you can write to them”, which the model gets wrong too often', () => {
+    expect(checkProposals(json(['written', 'read this inbox'], ['closed', 'We do not read this inbox.']), text)!.map((p) => p.kind)).toEqual(['closed'])
+  })
   it('rejects an answer that is not a list', () => {
     for (const bad of ['Sure! Here you go', '{"kind":"voice"}', '']) expect(checkProposals(bad, text)).toBeNull()
     expect(checkProposals('[null, 3, {"kind":"voice"}]', text)).toEqual([])

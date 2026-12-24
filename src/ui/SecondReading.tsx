@@ -7,7 +7,6 @@ import { VERDICT } from './parts'
 
 const SAYS: Record<Proposal['kind'], string> = {
   voice: 'This asks for your voice or a visit',
-  written: 'This is a way to write to them',
   closed: 'This channel is closed',
 }
 const PROBLEM: Record<SecondReadingError, string> = {
