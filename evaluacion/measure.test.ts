@@ -1,11 +1,12 @@
-// Measures the rules on the frozen set. It reports; it does not fail when the rules miss.
-// Run: npx vitest run --config evaluacion/vitest.config.ts --root .
+// Measures the rules on one set. It reports; it does not fail when the rules miss.
+// Run: SET=replies OUT=REGRESSION TITLE="..." npx vitest run --config evaluacion/vitest.config.ts --root .
 import { readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { analyseText } from '../src/core/rules'
 
 type Labels = { voice: boolean; written: boolean; closed: boolean; deadline: boolean; verdict: string }
-const set: (Labels & { id: string; lang: 'en' | 'es'; text: string })[] = JSON.parse(readFileSync('evaluacion/replies.json', 'utf8'))
+const { SET = 'development', OUT = '', TITLE = `Result of the rules on ${SET}.json` } = process.env
+const set: (Labels & { id: string; lang: 'en' | 'es'; text: string })[] = JSON.parse(readFileSync(`evaluacion/${SET}.json`, 'utf8'))
 const kinds = ['voice', 'written', 'closed', 'deadline'] as const
 
 test('measure the rules', () => {
@@ -15,7 +16,7 @@ test('measure the rules', () => {
     const got: Labels = { voice: has('voice'), written: has('written'), closed: has('closed'), deadline: a.deadline !== null, verdict: a.verdict }
     return { r, got, lang: a.lang }
   })
-  const out: string[] = ['# Result of the rules on the 40 frozen replies', '', '| | English | Spanish | All |', '|-|-|-|-|']
+  const out: string[] = [`# ${TITLE}`, '', '| | English | Spanish | All |', '|-|-|-|-|']
   const line = (name: string, ok: (x: (typeof rows)[number]) => boolean, of: (x: (typeof rows)[number]) => boolean = () => true) => {
     const cell = (xs: typeof rows) => `${xs.filter(of).filter(ok).length}/${xs.filter(of).length}`
     out.push(`| ${name} | ${cell(rows.filter((x) => x.r.lang === 'en'))} | ${cell(rows.filter((x) => x.r.lang === 'es'))} | ${cell(rows)} |`)
@@ -35,6 +36,7 @@ test('measure the rules', () => {
     if (got.verdict !== r.verdict) bad.unshift(`**verdict ${got.verdict}, expected ${r.verdict}**`)
     if (bad.length) out.push(`- ${r.id}: ${bad.join('; ')}. "${r.text}"`)
   }
-  writeFileSync('evaluacion/RESULT.md', out.join('\n') + '\n')
-  expect(rows).toHaveLength(40)
+  if (OUT) writeFileSync(`evaluacion/${OUT}.md`, out.join('\n') + '\n')
+  else console.log(out.join('\n'))
+  expect(rows.length).toBeGreaterThan(0)
 })

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import development from '../evaluacion/development.json'
 import { analyseText } from '../src/core/rules'
 
 const ON = '2026-12-23' // a Wednesday
@@ -132,5 +133,11 @@ describe('phone numbers', () => {
     ['Please call us on 01632 960 742.', 'Please call us on 01632 960 742'],
   ])('are marked whole: %s', (text, marked) => {
     expect(analyseText(text, '2026-12-23').spans.map((s) => s.text)).toContain(marked)
+  })
+})
+
+describe('development replies', () => {
+  it.each(development.map((r) => [r.id, r] as const))('%s keeps its verdict', (_, r) => {
+    expect(analyseText(r.text, '2026-12-01').verdict).toBe(r.verdict)
   })
 })
