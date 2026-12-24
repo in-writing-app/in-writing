@@ -98,9 +98,10 @@ accounts and no reply links outside the demo; cases stay in the person's browser
 - **Automatic (`npm test`):** reading rules, letters, dates, calendar file, the demo and browser
   stores, and the real migrations in an in-process Postgres (PGlite): who can read what, the
   door, the limits and the directory.
-- **Reading rules on 40 invented replies, frozen before measuring:** the first measurement gave 23 of 40
-  verdicts right. That is the starting point. The rules were then improved with other invented replies;
-  how, and what each figure means, is in `evaluacion/README.md`.
+- **Reading rules: 32 of 40 verdicts right** (English 14/20, Spanish 18/20), measured once, with the rules
+  frozen, on invented replies written blind to the rules by a separate AI session. Twice they said “you can
+  write” when that was not true. The first version got 23 of 40 on an earlier set. These are not real letters
+  and no person has checked the labels: see `evaluacion/README.md`.
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
 - **In a browser:** no sideways scrolling at 390 px, keyboard focus, text contrast (AA), and no
   movement when the person asks for reduced motion.
