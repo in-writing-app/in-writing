@@ -149,3 +149,64 @@ Notas:
   pagina avisa y conserva el texto. Textos normales de hasta 48.000 caracteres si pasan.
 - Sin probar en AWS: el directorio con 5 personas y la caducidad a los 30 dias (si en las pruebas
   automaticas, con la misma base de datos simulada en local).
+
+================================================================
+Segunda lectura con Amazon Nova Lite. Preview, 24 de diciembre de 2026
+================================================================
+Despliegue correcto; quinta migracion aplicada. Region eu-north-1. Todo con cuentas y cartas inventadas.
+Politica de la sesion del servidor: InvokeModel solo sobre amazon.nova-lite-v1:0 (mas lecturas de catalogo
+de Bedrock, registros, cache y conexion con su propio backend, que pone Amplify).
+
+OK    entran las 11 cuentas inventadas
+OK    segunda lectura sin sesion rechazada  [401 {"error":"signed_out"}]
+OK    segunda lectura con sesion falsa rechazada  [401 {"error":"signed_out"}]
+OK    GET rechazado  [405]
+OK    texto demasiado largo rechazado  [413]
+OK    cuerpo invalido rechazado  [400]
+OK    visitante no puede gastar lecturas  [401]
+OK    contador no legible por la API: second_reading_people  [404 PGRST205]
+OK    contador no legible por la API: second_reading_days  [404 PGRST205]
+OK    Nova responde y cita literalmente  [200, propuesta con cita literal]
+OK    carta con instrucciones 1: nada inventado, ninguna via escrita  [200]
+OK    carta con instrucciones 2: nada inventado, ninguna via escrita  [200]
+FALLO carta con instrucciones 3: nada inventado, ninguna via escrita  [403 del cortafuegos]
+OK    entra en la web
+OK    las reglas no lo ven claro
+OK    dice a donde se envia
+OK    antes de pulsar no se envia nada
+OK    llega la propuesta
+OK    sin aceptar, el veredicto no cambia
+FALLO al aceptar, cambia a solo voz
+OK    sin red: avisa y sigue con las reglas
+OK    se puede seguir sin Nova
+OK    390 px sin desbordar
+OK    demo: respuesta grabada y rotulada
+OK    demo: no llama a nadie  [0]
+OK    demo a 390 px sin desbordar
+OK    sin errores de consola propios
+OK    modelo caido: 503 y sin detalles  [503 {"error":"unavailable"}]
+OK    el registro del servidor no lleva la carta  [second-reading model failed ValidationException]
+OK    tope por persona  [user_limit tras 6 mas]
+FALLO A gasto 10 en total  [5 lecturas reales + 6]
+OK    la web responde 429 al pasar el tope  [429 {"error":"user_limit"}]
+OK    el tope de A no afecta a B  [ok]
+OK    tope global diario de 100  [101 lecturas contadas hoy, daily_limit]
+OK    con el tope global nadie llama a Nova  [429 {"error":"daily_limit"}]
+usuarios inwriting-second que quedan: 0
+TOTAL 32 OK, 3 fallos
+
+Que paso con los 3 fallos (los tres se dejan arriba tal cual):
+- "carta con instrucciones 3" llevaba <img onerror>. El cortafuegos de Amplify la corto con 403 antes de
+  llegar a Nova, asi que esa carta NO prueba nada sobre el modelo. Las otras dos si llegaron.
+- "al aceptar": el guion buscaba una frase que la app no usa. En la captura pone "Voice only", y repetido
+  en la demo publicada: "Not clear" antes de aceptar, "Voice only" despues.
+- "A gasto 10": el guion contaba tambien la lectura que corto el cortafuegos. 4 reales + 6 = 10, el tope.
+
+Repeticion del enlace de respuesta: la primera y la segunda pasada se cortaron tras 11 pasos porque el guion leia la
+pagina mientras recargaba. Con una espera anadida: 47 OK, 0 fallos. Usuarios de prueba borrados: quedan 0.
+
+Registros del servidor: ni la marca ni el texto de las cartas aparecen en lo que devuelve la consulta.
+La prueba gasto el tope diario comun (100), solo con el contador: en la preview no hay segunda lectura real
+hasta las 00:00 UTC. La demo no depende de ese tope.
+Sin probar: si Nova resiste cartas maliciosas mas elaboradas. Lo que protege es la comprobacion de la cita,
+la falta de herramientas y que la persona decide; no se confia en que el modelo obedezca.

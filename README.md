@@ -36,8 +36,11 @@ Try answering “Please call us on Monday” instead: the door stays shut.
   email” mentions email, and is not a way to write.
 - **It measures.** Each case records the days until the first written answer. A promised date or
   another “please call us” does not count.
-- **The reading runs on your device.** Fixed rules, in English and Spanish, with the matching
+- **The first reading runs on your device.** Fixed rules, in English and Spanish, with the matching
   words marked, so you can see why and correct it.
+- **AI is a second opinion, not the judge.** If the wording is unusual, a signed-in person can ask Amazon Nova
+  Lite to read the reply again. It must quote the letter word for word, the person agrees or not, sentence by
+  sentence, and it can never say “you can write to them”: we measured that, and it was wrong too often.
 
 ## How it is built
 
@@ -46,6 +49,9 @@ Browser (React, static files on Amplify Hosting)
   src/core/   reading rules, letters, dates, the door      no network
   src/data/   one interface, three stores: demo (memory), this browser, account
         │  publishable key + the person's session
+        ├──► POST /api/second-reading   only when the person asks for it
+        │      server/ on Amplify compute: checks the session, counts the use,
+        │      calls Amazon Nova Lite on Amazon Bedrock, checks every quote
         ▼
 Amplify Gen 3 backend
   sign-in           email and password; new accounts closed in this test version
@@ -59,10 +65,11 @@ Organisation opening a reply link
 | Part of Amplify | What it does here |
 |---|---|
 | Hosting and environments | Builds and serves the site; the tests ran in a separate `preview` environment |
-| Managed Postgres and migrations | The schema, limits and permissions are four SQL files in `migrations/`, applied by each deploy |
+| Managed Postgres and migrations | The schema, limits and permissions are five SQL files in `migrations/`, applied by each deploy |
 | Sign-in | Gives each request an identity that the database checks |
 | Row level security | People reach only their own rows, even if they skip the page and call the API |
 | Database functions | The reply link and the shared directory: narrow operations instead of open tables |
+| Compute and the Bedrock integration | One small endpoint. Its role can call one model and nothing else in Bedrock, with no stored key |
 | `aws-amplify` agent skill | Used to build it: migrations, policies, client and deploy. Notes in `evidencia/` |
 
 ### The reply link
@@ -74,6 +81,15 @@ Organisation opening a reply link
   saved reason word for word, is refused.
 - Answers are shown as plain text; links in them are not active.
 - **Nobody checks who answers.** Anyone holding the link can. The app says so on both sides.
+
+### The second reading
+
+- Only with an account, and only after pressing a button that says what is sent and where: Amazon Bedrock in
+  Stockholm (`eu-north-1`).
+- 10 a day for each person and 100 a day for everyone, counted in Postgres before the model is called.
+- The reply is treated as data. A proposal is dropped unless its quote is in the reply, word for word.
+- If it fails, the person keeps what the rules found and carries on.
+- In the demo nothing is sent: it shows a real answer, recorded on 24 December 2026 and labelled “Recorded response”.
 
 ### “Who answers in writing”
 
@@ -102,6 +118,10 @@ accounts and no reply links outside the demo; cases stay in the person's browser
   frozen, on invented replies written blind to the rules by a separate AI session. Twice they said “you can
   write” when that was not true. The first version got 23 of 40 on an earlier set. These are not real letters
   and no person has checked the labels: see `evaluacion/README.md`.
+- **Rules plus Amazon Nova Lite: 29 of 40**, on the same replies, once, agreeing with everything it proposed. That
+  is worse than the rules alone: it found every demand for a voice (22 of 22, the rules 19), but said “you can
+  write” 11 times when that was not true. So the app no longer uses that kind of proposal. With that change the
+  same answers give 35 of 40, but we made it after seeing them, so 35 is not a test result.
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
 - **In a browser:** no sideways scrolling at 390 px, keyboard focus, text contrast (AA), and no
   movement when the person asks for reduced motion.
@@ -119,10 +139,14 @@ accounts and no reply links outside the demo; cases stay in the person's browser
   stays until the next weekly update.
 - The database keeps a technical log for 7 days, for errors, slow operations and schema changes.
   The entries we checked held no letters or email addresses. A slow operation could include some.
-- No analytics, no advertising, no AI model, and no other company's scripts or fonts.
+- **Second reading, only if you ask:** the whole reply goes through our server to Amazon Nova Lite on Amazon
+  Bedrock, in Stockholm. We do not store it or write it to our logs; we keep only how many you used that day.
+- No analytics, no advertising, and no other company's scripts or fonts.
 
 ## Known limits
 
+- A reply that contains code that looks like an attack is blocked by the Amplify firewall, so it cannot be sent for
+  a second reading. The person keeps what the rules found.
 - The rules know common English and Spanish phrases. They miss many (see Tests); the person can correct
   the result before the letter is written.
 - One person with several accounts could distort the directory. New accounts are closed for now;
