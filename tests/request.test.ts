@@ -101,11 +101,12 @@ describe('directory', () => {
     expect(median([1, 4])).toBe(2.5)
     expect(median([])).toBeNull()
   })
-  it('needs 3 cases from 3 people, and joins spellings', () => {
-    expect(aggregate([o('A', 'x', null), o('A', 'y', null)])).toEqual([])
-    expect(aggregate([o('A', 'x', null), o('A', 'x', null), o('A', 'x', null)])).toEqual([])
-    expect(aggregate([o('Gas  Co', 'x', '2026-12-03'), o('gas co', 'y', '2026-12-09'), o('Gas Co', 'z', null)])).toEqual([
-      { entity: 'Gas  Co', cases: 3, answeredInWriting: 2, medianDays: 5 },
-    ])
+  it('needs 5 people, counts each once, joins spellings and gives only bands', () => {
+    expect(aggregate(['v', 'w', 'x', 'y'].map((p) => o('A', p, null)))).toEqual([])
+    expect(aggregate(Array.from({ length: 9 }, () => o('A', 'x', null)))).toEqual([])
+    const four = [o('Gas  Co', 'v', '2026-12-03'), o('gas co', 'w', '2026-12-09'), o('Gas Co', 'x', '2026-12-10'), o('Gas Co', 'y', null)]
+    expect(aggregate([...four, o('Gas Co', 'z', null)])).toEqual([{ entity: 'Gas  Co', peopleFrom: 5, howOften: 'often', waitWeeks: 2 }])
+    // Two answers would come close to showing how long one person waited.
+    expect(aggregate([...four.slice(1), o('Gas Co', 'v', null), o('Gas Co', 'z', null)])[0]).toMatchObject({ howOften: 'sometimes', waitWeeks: null })
   })
 })

@@ -1,3 +1,4 @@
+import type { Door } from './door'
 import type { CaseStatus, Disclosure, Lang, Verdict } from './types'
 
 export interface HistoryEntry {
@@ -24,9 +25,11 @@ export interface CaseRecord {
   answeredOn: string | null
   shareOutcome: boolean
   history: HistoryEntry[]
+  /** Reply links made for this case, oldest first. */
+  doors: Door[]
 }
 
-export type NewCase = Omit<CaseRecord, 'id' | 'status' | 'sentOn' | 'answeredOn' | 'shareOutcome' | 'history'>
+export type NewCase = Omit<CaseRecord, 'id' | 'status' | 'sentOn' | 'answeredOn' | 'shareOutcome' | 'history' | 'doors'>
 
 export const STATUS_LABEL: Record<CaseStatus, string> = {
   draft: 'Draft',

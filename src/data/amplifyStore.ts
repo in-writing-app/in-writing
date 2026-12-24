@@ -1,13 +1,12 @@
 /**
- * Tried on a deployed `preview` on 2026-12-23: sign-in, save, status change, reload,
- * sharing and unsharing an outcome, delete, sign-out.
- *
  * Row level security does the access control: no query here filters by owner on purpose.
  */
 import { createClient } from '@aws-amplifygen3/backend-client-js'
 import type { CaseRecord } from '../core/case'
+import { byHowOften, type HowOften } from '../core/directory'
+import { hashToken, newToken, type Door, type DoorAnswer, type DoorResult, type DoorView } from '../core/door'
 import type { CaseStatus, Disclosure, Lang, Verdict } from '../core/types'
-import { newRecord, type CaseStore } from './store'
+import { newRecord, type CaseStore, type DoorDesk } from './store'
 
 interface CaseRow {
   id: string
@@ -34,13 +33,29 @@ interface EventRow {
 }
 interface DirectoryResult {
   entity: string
-  cases: number | string
-  answered_in_writing: number | string
-  median_days: number | string | null
+  people_from: number
+  how_often: HowOften
+  wait_weeks: number | null
+}
+interface LinkRow {
+  id: string
+  case_id: string
+  shared_text: string
+  created_at: string
+  expires_at: string
+  revoked_at: string | null
+  answered_at: string | null
+  answer_kind: DoorAnswer['kind'] | null
+  answer_text: string | null
+  channel: string | null
+  contact: string | null
+  reply_by: string | null
 }
 
 const COLUMNS =
   'id,entity,received_text,received_on,lang,verdict,reference,deadline,letter_subject,letter_body,disclosure,reason,status,sent_on,answered_on,share_outcome'
+
+const LINK_COLUMNS = 'id,case_id,shared_text,created_at,expires_at,revoked_at,answered_at,answer_kind,answer_text,channel,contact,reply_by'
 
 export const connect = (url: string, publishableKey: string) => createClient(url, publishableKey)
 export type Backend = ReturnType<typeof connect>
@@ -50,7 +65,21 @@ function check<T>(result: { data: T; error: { message: string } | null }): T {
   return result.data
 }
 
-const fromRow = (r: CaseRow, events: EventRow[]): CaseRecord => ({
+const day = (stamp: string | null) => stamp && new Date(stamp).toISOString().slice(0, 10)
+
+function toDoor(r: LinkRow): Door {
+  const answer: DoorAnswer | null =
+    r.answer_kind === 'here'
+      ? { kind: 'here', text: r.answer_text! }
+      : r.answer_kind === 'channel'
+        ? { kind: 'channel', channel: r.channel!, contact: r.contact! }
+        : r.answer_kind === 'date'
+          ? { kind: 'date', replyBy: r.reply_by! }
+          : null
+  return { id: r.id, sharedText: r.shared_text, createdOn: day(r.created_at)!, expiresOn: day(r.expires_at)!, revokedOn: day(r.revoked_at), answer, answeredOn: day(r.answered_at) }
+}
+
+const fromRow = (r: CaseRow, events: EventRow[], links: LinkRow[]): CaseRecord => ({
   id: r.id,
   entity: r.entity,
   receivedText: r.received_text,
@@ -68,6 +97,7 @@ const fromRow = (r: CaseRow, events: EventRow[]): CaseRecord => ({
   answeredOn: r.answered_on,
   shareOutcome: r.share_outcome,
   history: events.filter((e) => e.case_id === r.id).map((e) => ({ status: e.status, on: e.happened_on })),
+  doors: links.filter((l) => l.case_id === r.id).map(toDoor),
 })
 
 export function amplifyStore(backend: Backend): CaseStore {
@@ -76,7 +106,10 @@ export function amplifyStore(backend: Backend): CaseStore {
     async list() {
       const rows = check(await backend.from('cases').select(COLUMNS).order('created_at', { ascending: false }))
       const events = check(await backend.from('case_events').select('case_id,status,happened_on').order('id'))
-      return ((rows ?? []) as unknown as CaseRow[]).map((r) => fromRow(r, (events ?? []) as unknown as EventRow[]))
+      const links = check(await backend.from('reply_links').select(LINK_COLUMNS).order('created_at'))
+      return ((rows ?? []) as unknown as CaseRow[]).map((r) =>
+        fromRow(r, (events ?? []) as unknown as EventRow[], (links ?? []) as unknown as LinkRow[]),
+      )
     },
     async create(input, today) {
       const c = newRecord(input, today)
@@ -109,13 +142,28 @@ export function amplifyStore(backend: Backend): CaseStore {
             status_on: c.history.at(-1)!.on,
             sent_on: c.sentOn,
             answered_on: c.answeredOn,
-            share_outcome: c.shareOutcome,
           })
           .eq('id', c.id)
           .select('id'),
       )
       // Row level security hides other people's rows, so a refused update looks like "0 rows".
       if (!(rows as unknown[] | null)?.length) throw new Error('This case was not found in your account.')
+    },
+    async share(id, on) {
+      const rows = check(await backend.from('cases').update({ share_outcome: on }).eq('id', id).select('id'))
+      if (!(rows as unknown[] | null)?.length) throw new Error('This case was not found in your account.')
+    },
+    doors: true,
+    async createDoor(caseId, sharedText, _today) {
+      const token = newToken()
+      const id = check(
+        await backend.rpc('create_reply_link', { p_case_id: caseId, p_token_hash: await hashToken(token), p_shared_text: sharedText }),
+      ) as unknown as string
+      const rows = check(await backend.from('reply_links').select(LINK_COLUMNS).eq('id', id)) as unknown as LinkRow[]
+      return { door: toDoor(rows[0]!), token }
+    },
+    async revokeDoor(_caseId, doorId) {
+      if (!check(await backend.rpc('revoke_reply_link', { p_id: doorId }))) throw new Error('This link was already answered or withdrawn.')
     },
     async remove(id) {
       check(await backend.from('cases').delete().eq('id', id))
@@ -126,11 +174,40 @@ export function amplifyStore(backend: Backend): CaseStore {
         sample: false,
         rows: rows.map((r) => ({
           entity: r.entity,
-          cases: Number(r.cases),
-          answeredInWriting: Number(r.answered_in_writing),
-          medianDays: r.median_days === null ? null : Number(r.median_days),
-        })),
+          peopleFrom: r.people_from,
+          howOften: r.how_often,
+          waitWeeks: r.wait_weeks,
+        })).sort(byHowOften),
       }
+    },
+  }
+}
+
+/** Works signed out: these two functions are all a visitor may call. */
+export function amplifyDesk(backend: Backend): DoorDesk {
+  return {
+    async open(token): Promise<DoorView> {
+      const rows = (check(await backend.rpc('open_reply_link', { p_token: token })) ?? []) as unknown as {
+        state: 'open' | 'answered'
+        shared_text: string | null
+        lang: Lang
+        expires_on: string
+      }[]
+      const r = rows[0]
+      if (!r) return { state: 'unavailable' }
+      return r.state === 'open' ? { state: 'open', sharedText: r.shared_text!, lang: r.lang, expiresOn: r.expires_on } : { state: 'answered', lang: r.lang }
+    },
+    async answer(token, a): Promise<DoorResult> {
+      return check(
+        await backend.rpc('answer_reply_link', {
+          p_token: token,
+          p_kind: a.kind,
+          p_text: a.kind === 'here' ? a.text : null,
+          p_channel: a.kind === 'channel' ? a.channel : null,
+          p_contact: a.kind === 'channel' ? a.contact : null,
+          p_reply_by: a.kind === 'date' ? a.replyBy : null,
+        }),
+      ) as unknown as DoorResult
     },
   }
 }

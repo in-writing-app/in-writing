@@ -4,21 +4,34 @@ import { formatDate, today } from '../core/dates'
 import { buildSchedule } from '../core/schedule'
 import type { CaseStatus } from '../core/types'
 import { analyseText } from '../core/rules'
+import { timeline } from '../core/door'
 import type { CaseStore } from '../data/store'
+import { DoorPanel, DoorSign } from './DoorPanel'
+import { entryTitle } from './Record'
 import { CopyButton, MarkedText, PageTitle, Schedule, VERDICT } from './parts'
 
 const SAVE_FAILED = 'The change could not be saved. Try again.'
 
-function useCases(store: CaseStore) {
+export function useCases(store: CaseStore) {
   const [cases, setCases] = useState<CaseRecord[] | null>(null)
   const [error, setError] = useState('')
   useEffect(() => {
     let live = true
-    store.list().then(
-      (c) => live && setCases(c),
-      () => live && setError('Your cases could not be opened. Reload the page to try again.'),
-    )
-    return () => void (live = false)
+    let opened = false
+    const load = () =>
+      store.list().then(
+        (c) => live && ((opened = true), setCases(c)),
+        // A failed refresh keeps what is already on screen.
+        () => live && !opened && setError('Your cases could not be opened. Reload the page to try again.'),
+      )
+    void load()
+    // Coming back to the tab shows an answer that arrived through a reply link meanwhile.
+    const onFocus = () => void load()
+    addEventListener('focus', onFocus)
+    return () => {
+      live = false
+      removeEventListener('focus', onFocus)
+    }
   }, [store])
   return { cases, setCases, error }
 }
@@ -75,9 +88,9 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
 
   const status = picked ?? (c.status === 'draft' ? 'sent' : c.status === 'answered' ? 'closed' : 'answered')
 
-  async function keep(next: CaseRecord, done: string) {
+  async function keep(next: CaseRecord, done: string, save = () => store.update(next)) {
     try {
-      await store.update(next)
+      await save()
       setCases((all) => all!.map((x) => (x.id === next.id ? next : x)))
       setMessage({ text: done, bad: false })
     } catch {
@@ -94,6 +107,7 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
           <span className={`status ${c.status}`}>{STATUS_LABEL[c.status]}</span>
           {c.reference && <> Reference {c.reference}</>}
         </p>
+        <DoorSign record={c} />
       </div>
 
       <section className="panel split">
@@ -125,11 +139,11 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
               <input
                 type="checkbox"
                 checked={c.shareOutcome}
-                onChange={(e) => void keep({ ...c, shareOutcome: e.target.checked }, e.target.checked ? 'This case now counts in the directory.' : 'This case no longer counts in the directory.')}
+                onChange={(e) => void keep({ ...c, shareOutcome: e.target.checked }, e.target.checked ? 'This case will count at the next weekly update of the directory.' : 'This case will leave the directory at its next weekly update.', () => store.share(c.id, e.target.checked))}
               />
               <span>
                 Count this case in “Who answers in writing”
-                <span className="small">Adds only their name, whether they answered in writing, and how many days it took. Never your text, your reason or your name.</span>
+                <span className="small">Adds only their name, whether they answered in writing, and how long it took, mixed with at least 4 other people. Never your text, your reason or your name.</span>
               </span>
             </label>
           )}
@@ -137,10 +151,13 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
         <div>
           <h2>History</h2>
           <ol className="history">
-            {c.history.map((h, i) => <li key={i}><span className="when">{formatDate(h.on)}</span> {STATUS_LABEL[h.status]}</li>)}
+            {timeline(c).map((e, i) => <li key={i}><span className="when">{formatDate(e.on)}</span> {entryTitle(e)}</li>)}
           </ol>
+          <p className="after"><a href={`${base}/cases/${c.id}/record`}>Contact record to print</a></p>
         </div>
       </section>
+
+      <DoorPanel store={store} record={c} base={base} onChange={(next) => setCases((all) => all!.map((x) => (x.id === next.id ? next : x)))} />
 
       {(c.status === 'draft' || c.status === 'sent' || c.status === 'voice_only') && (
         <section className="panel">

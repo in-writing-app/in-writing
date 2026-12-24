@@ -14,6 +14,12 @@ export interface SampleReply {
 
 export const SAMPLE_REPLIES: SampleReply[] = [
   {
+    label: 'Doctor’s surgery, English',
+    entity: 'Thornwick Vale Surgery',
+    text: () =>
+      'Thank you for your message about a routine appointment.\n\nYour reference: TV-3092\n\nPlease call the surgery at 8am to book. We cannot arrange appointments by email.\n\nThornwick Vale Surgery',
+  },
+  {
     label: 'Housing office, English',
     entity: 'Northmere Housing Office',
     text: (t) =>
@@ -60,11 +66,13 @@ export function sampleCases(today: string): CaseRecord[] {
       answeredOn: on('answered'),
       shareOutcome: false,
       history,
+      doors: [],
     }
   }
   return [
-    build(1, 'sample-clinic', 6, [['draft', 6], ['sent', 5]]),
-    build(2, 'sample-energy', 16, [['draft', 16], ['sent', 16], ['answered', 11]]),
+    build(0, 'sample-surgery', 9, [['draft', 9], ['sent', 8]]),
+    build(2, 'sample-clinic', 6, [['draft', 6], ['sent', 5]]),
+    build(3, 'sample-energy', 16, [['draft', 16], ['sent', 16], ['answered', 11]]),
   ]
 }
 
@@ -74,10 +82,11 @@ export function sampleOutcomes(today: string): Outcome[] {
     days.map((d, i) => ({ entity, person: `${entity}-${i}`, sentOn, answeredOn: d === null ? null : addDays(sentOn, d) }))
   return [
     ...group('Brightwell Energy', [2, 3, 4, 5, 9, null]),
-    ...group('Lindenford City Library', [1, 1, 2, 3]),
+    ...group('Lindenford City Library', [1, 1, 2, 2, 3]),
     ...group('Northmere Housing Office', [12, 21, null, null, null]),
-    ...group('Clínica Valdeolmo', [8, null, null, null]),
-    ...group('Seguros Altavera', [null, null, null]),
-    ...group('Tidewell Water', [4, null]), // too few: must stay hidden
+    ...group('Thornwick Vale Surgery', [6, 9, 13, null, null, null, null]),
+    ...group('Clínica Valdeolmo', [8, null, null, null, null, null]),
+    ...group('Seguros Altavera', [null, null, null, null, null]),
+    ...group('Tidewell Water', [4, 3, null]), // too few: must stay hidden
   ]
 }

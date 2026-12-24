@@ -1,7 +1,14 @@
 import { useEffect, useState } from 'react'
-import { MIN_CASES, type DirectoryRow } from '../core/directory'
+import { MIN_PEOPLE, type DirectoryRow, type HowOften } from '../core/directory'
 import type { CaseStore } from '../data/store'
 import { PageTitle } from './parts'
+
+const HOW_OFTEN: Record<HowOften, string> = {
+  almost_always: 'Almost always',
+  often: 'Often',
+  sometimes: 'Sometimes',
+  rarely: 'Rarely or never',
+}
 
 export function Directory({ store }: { store: CaseStore }) {
   const [data, setData] = useState<{ rows: DirectoryRow[]; sample: boolean } | null>(null)
@@ -21,26 +28,27 @@ export function Directory({ store }: { store: CaseStore }) {
       <section className="panel">
         {error && <p className="error" role="alert">{error}</p>}
         {data?.sample && <p className="sample-label"><strong>Sample data.</strong> These organisations and numbers are invented.</p>}
-        {data && data.rows.length === 0 && <p>No organisation has {MIN_CASES} shared cases yet.</p>}
+        {data && data.rows.length === 0 && <p>No organisation has shared cases from {MIN_PEOPLE} people yet.</p>}
         {!!data?.rows.length && (
           <table>
             <caption className="sr-only">Written answers by organisation</caption>
             <thead>
-              <tr><th scope="col">Organisation</th><th scope="col">Answered in writing</th><th scope="col">Typical wait</th></tr>
+              <tr><th scope="col">Organisation</th><th scope="col">Answered in writing</th><th scope="col">Typical wait</th><th scope="col">Based on</th></tr>
             </thead>
             <tbody>
               {data.rows.map((r) => (
                 <tr key={r.entity}>
                   <th scope="row">{r.entity}</th>
-                  <td data-label="Answered in writing">{r.answeredInWriting} of {r.cases}</td>
-                  <td data-label="Typical wait">{r.medianDays === null ? 'No written answers' : `${r.medianDays} ${r.medianDays === 1 ? 'day' : 'days'}`}</td>
+                  <td data-label="Answered in writing">{HOW_OFTEN[r.howOften]}</td>
+                  <td data-label="Typical wait">{r.waitWeeks === null ? 'Too few written answers' : `Up to ${r.waitWeeks} ${r.waitWeeks === 1 ? 'week' : 'weeks'}`}</td>
+                  <td data-label="Based on">{r.peopleFrom} or more people</td>
                 </tr>
               ))}
             </tbody>
           </table>
         )}
         <p className="small">
-          “Typical wait” is the median: half the answers came sooner, half later. An organisation appears only with at least {MIN_CASES} cases from at least {MIN_CASES} different people. Letters, reasons and names are never shown.
+          An organisation appears only when at least {MIN_PEOPLE} different people have shared a case, and each person counts once. We show ranges instead of exact numbers, and we update them at most once a week, so nobody can work out one person’s case. “Typical wait” is the median, rounded up to whole weeks. These are reports from users, which we do not check.
         </p>
       </section>
     </>

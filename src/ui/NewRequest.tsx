@@ -104,7 +104,8 @@ export function NewRequest({ store, base }: { store: CaseStore; base: string }) 
         <PageTitle title="New request">
           They said “<span className="struck">call us</span>”. Answer in writing.
         </PageTitle>
-        <p>Paste the reply that tells you to phone or book a visit. You get a letter that asks them to deal with it in writing.</p>
+        <p>For people who cannot use the phone, or cannot rely on it. Paste the reply that tells you to call or book a visit. You get a letter that asks them to deal with it in writing.</p>
+        <p className="small"><strong>Not for emergencies.</strong> In an emergency, use your local emergency service.</p>
         {!demo && (
           <p>
             <a href="#/demo">Try it with a sample reply</a>. No sign-up.

@@ -44,15 +44,16 @@ describe('cases', () => {
 describe('demo', () => {
   it('reads its own samples as intended', () => {
     expect(SAMPLE_REPLIES.map((s) => analyseText(s.text(NOW), NOW)).map((a) => [a.lang, a.verdict, a.reference, a.deadline])).toEqual([
+      ['en', 'voice_only', 'TV-3092', null],
       ['en', 'voice_only', 'NH-20418', '2027-01-12'],
       ['es', 'voice_only', '2026/00417', '2027-01-06'],
       ['en', 'written_open', 'BE-7731', null],
     ])
   })
-  it('hides organisations with fewer than 3 cases, and is marked as sample data', async () => {
+  it('hides organisations with fewer than 5 people, and is marked as sample data', async () => {
     const d = await demoStore(sampleCases(NOW), sampleOutcomes(NOW)).directory()
     expect(d.sample).toBe(true)
     expect(d.rows.map((r) => r.entity)).not.toContain('Tidewell Water')
-    expect(d.rows.length).toBe(5)
+    expect(d.rows.length).toBe(6)
   })
 })

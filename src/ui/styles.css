@@ -124,6 +124,36 @@ thead th { color: var(--soft); font-weight: 400; }
   td::before { content: attr(data-label) ': '; color: var(--soft); }
 }
 
+/* The door: shut while they only offer voice, open once there is a way to write. */
+.door-sign { display: flex; align-items: center; gap: 0.9rem; font-size: 1.25rem; }
+.door-sign svg { flex: none; overflow: visible; }
+.door-sign .room { fill: #ffe9a8; }
+.door-sign .leaf { fill: var(--ink); transform-origin: 5px 4px; }
+.door-sign .leaf circle { fill: #ffe9a8; }
+.door-sign .frame { fill: none; stroke: var(--line); stroke-width: 3; }
+.door-sign.open .leaf { transform: matrix(0.34, 0.09, 0, 1, 0, 0); }
+.door-sign.opening .leaf { animation: door 900ms cubic-bezier(0.3, 0, 0.15, 1); }
+@keyframes door { from { transform: matrix(1, 0, 0, 1, 0, 0); } }
+@media (prefers-reduced-motion: reduce) { .door-sign.opening .leaf { animation: none; } }
+
+.after { margin-top: 0.9rem; }
+.block + .block, .block + p, .block + form { margin-top: 1.25rem; }
+.block .received { margin-block: 0.5rem; }
+a.button { display: inline-flex; align-items: center; text-decoration: none; }
+.measure { font-size: 1.15rem; margin-bottom: 1.5rem; }
+.measure strong { font-size: 2rem; }
+.record h2 { margin-top: 1.5rem; }
+.quotes { padding-left: 1.2rem; }
+.quotes .small { display: block; }
+
+@media print {
+  html, .banner { background: #fff; }
+  header, footer, .banner, .skip, .no-print { display: none; }
+  .panel { padding: 0; }
+  main { width: 100%; }
+  .history li { break-inside: avoid; }
+}
+
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip { position: absolute; left: 1rem; top: -4rem; background: #fff; padding: 0.6rem 1rem; z-index: 1; }
 .skip:focus { top: 0.5rem; }
