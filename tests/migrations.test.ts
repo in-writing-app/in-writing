@@ -149,6 +149,12 @@ describe('the door', () => {
     expect(await answer(token, `'date', p_reply_by => current_date + 5`)).toBe('ok')
     expect(await status()).toBe('sent')
   })
+  it('keeps an answer that asks for a call, without moving the status', async () => {
+    const { token } = await make()
+    expect(await answer(token, `'here', 'Please call us.', p_asks_voice => true`)).toBe('ok')
+    expect(await status()).toBe('sent')
+    expect(await as('a', `select answer_text from public.reply_links where case_id = '${caseId}'`)).toEqual([{ answer_text: 'Please call us.' }])
+  })
   it('refuses empty, oversized and incomplete answers, and stays open', async () => {
     const { token } = await make()
     for (const bad of [`'here', '  '`, `'here', repeat('x', 4001)`, `'here'`, `'channel', p_channel => 'a@b.example'`, `'date'`, `'date', p_reply_by => current_date + 900`, `'other', 'x'`])

@@ -96,7 +96,8 @@ $$;
 
 -- One answer per link. The row lock makes a second answer wait, then find it taken.
 create function public.answer_reply_link(p_token text, p_kind text, p_text text default null,
-                                         p_channel text default null, p_contact text default null, p_reply_by date default null)
+                                         p_channel text default null, p_contact text default null, p_reply_by date default null,
+                                         p_asks_voice boolean default false)
   returns text language plpgsql volatile security definer set search_path = ''
 as $$
 declare
@@ -121,8 +122,9 @@ begin
     where l.id = v_link.id;
   exception when check_violation then return 'invalid';
   end;
-  -- An answer or a channel is a written answer; a date is only a promise of one.
-  if p_kind in ('here', 'channel') then
+  -- A date is only a promise. p_asks_voice is the page's own reading ("please call us"): it is as
+  -- unverified as the answer, so it only decides whether the status moves by itself.
+  if p_kind in ('here', 'channel') and not coalesce(p_asks_voice, false) then
     update public.cases c set status = 'answered',
       status_on = greatest(current_date, c.sent_on), answered_on = greatest(current_date, c.sent_on)
     where c.id = v_link.case_id and c.sent_on is not null and c.status in ('sent', 'voice_only');
@@ -132,6 +134,6 @@ end
 $$;
 
 revoke execute on function public.create_reply_link(uuid, text, text), public.revoke_reply_link(uuid),
-  public.open_reply_link(text), public.answer_reply_link(text, text, text, text, text, date) from public, anon;
+  public.open_reply_link(text), public.answer_reply_link(text, text, text, text, text, date, boolean) from public, anon;
 grant execute on function public.create_reply_link(uuid, text, text), public.revoke_reply_link(uuid) to authenticated;
-grant execute on function public.open_reply_link(text), public.answer_reply_link(text, text, text, text, text, date) to anon, authenticated;
+grant execute on function public.open_reply_link(text), public.answer_reply_link(text, text, text, text, text, date, boolean) to anon, authenticated;

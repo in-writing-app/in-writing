@@ -4,7 +4,8 @@
 import { createClient } from '@aws-amplifygen3/backend-client-js'
 import type { CaseRecord } from '../core/case'
 import { byHowOften, type HowOften } from '../core/directory'
-import { hashToken, newToken, type Door, type DoorAnswer, type DoorResult, type DoorView } from '../core/door'
+import { today } from '../core/dates'
+import { hashToken, newToken, opensChannel, type Door, type DoorAnswer, type DoorResult, type DoorView } from '../core/door'
 import type { CaseStatus, Disclosure, Lang, Verdict } from '../core/types'
 import { newRecord, type CaseStore, type DoorDesk } from './store'
 
@@ -206,6 +207,7 @@ export function amplifyDesk(backend: Backend): DoorDesk {
           p_channel: a.kind === 'channel' ? a.channel : null,
           p_contact: a.kind === 'channel' ? a.contact : null,
           p_reply_by: a.kind === 'date' ? a.replyBy : null,
+          p_asks_voice: a.kind !== 'date' && !opensChannel(a, today()),
         }),
       ) as unknown as DoorResult
     },

@@ -68,6 +68,16 @@ describe('the demo door', () => {
     expect(firstWrittenAnswer(after!)).toEqual({ on: NOW, days: 0 })
     expect(timeline(after!).map((e) => e.what)).toEqual(['received', 'status', 'status', 'link', 'answer', 'status'])
   })
+  it('stays shut when the answer only asks for a call, until the person says otherwise', async () => {
+    const store = demoStore(sampleCases(NOW), [])
+    const { token } = await store.createDoor('sample-surgery', 'Please write', NOW)
+    expect(await store.answer(token, { kind: 'here', text: 'Please call the surgery on Monday.' })).toBe('ok')
+    const c = (await store.list()).find((x) => x.id === 'sample-surgery')!
+    expect([c.status, channelIsOpen(c), firstWrittenAnswer(c)]).toEqual(['sent', false, null])
+    const overruled = { ...c, status: 'answered' as const, answeredOn: NOW, history: [...c.history, { status: 'answered' as const, on: NOW }] }
+    expect(channelIsOpen(overruled)).toBe(true)
+    expect(firstWrittenAnswer(overruled)?.on).toBe(NOW)
+  })
   it('stops when withdrawn', async () => {
     const store = demoStore(sampleCases(NOW), [])
     const { door, token } = await store.createDoor('sample-surgery', 'Please write', NOW)

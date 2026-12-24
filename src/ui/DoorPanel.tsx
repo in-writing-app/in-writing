@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { CaseRecord } from '../core/case'
 import { formatDate, today } from '../core/dates'
-import { asksForVoice, channelIsOpen, doorState, letterWithLink, LINK_DAYS, MAX_SHARED, sharedTextProblem, suggestSharedText, type DoorAnswer } from '../core/door'
+import { channelIsOpen, doorState, letterWithLink, LINK_DAYS, MAX_SHARED, opensChannel, sharedTextProblem, suggestSharedText, type DoorAnswer } from '../core/door'
 import type { CaseStore } from '../data/store'
 import { CopyButton } from './parts'
 
@@ -82,8 +82,8 @@ export function DoorPanel({ store, record: c, base, onChange }: { store: CaseSto
         <div key={d.id} className="block">
           <p><strong>Answer through your link</strong> · {formatDate(d.answeredOn!)}</p>
           <AnswerText answer={d.answer!} />
-          {d.answer!.kind === 'here' && asksForVoice(d.answer!.text, now) && (
-            <p className="notice">This answer seems to ask for a call or a visit. If it does, change the status to “Still voice only”.</p>
+          {d.answer!.kind !== 'date' && !opensChannel(d.answer!, d.answeredOn!) && (
+            <p className="notice">This answer seems to ask for a call or a visit, so we do not count it as a written answer. If we are wrong, change the status to “Answered in writing”.</p>
           )}
           <p className="small">Anyone with the link could have written this. We do not check who answers.</p>
         </div>

@@ -88,10 +88,17 @@ export function answerIsValid(a: DoorAnswer, today: string): boolean {
   return days >= 0 && days <= 365
 }
 
-/** Puts the answer in the case. An answer or a channel is a written answer; a date is only a promise. */
+/**
+ * Does it open a written channel? A date is only a promise, and "please call us" through the link
+ * is still "please call us". The person can overrule this by changing the status.
+ */
+export const opensChannel = (a: DoorAnswer, today: string) =>
+  a.kind === 'here' ? !asksForVoice(a.text, today) : a.kind === 'channel' && !looksLikePhone(a.channel)
+
+/** Puts the answer in the case. The status moves only if the answer opens a written channel. */
 export function applyAnswer(c: CaseRecord, doorId: string, answer: DoorAnswer, today: string): CaseRecord {
   const doors = c.doors.map((d) => (d.id === doorId ? { ...d, answer, answeredOn: today } : d))
-  const moves = answer.kind !== 'date' && c.sentOn && (c.status === 'sent' || c.status === 'voice_only')
+  const moves = opensChannel(answer, today) && c.sentOn && (c.status === 'sent' || c.status === 'voice_only')
   if (!moves) return { ...c, doors }
   const on = today < c.sentOn! ? c.sentOn! : today
   return { ...c, doors, status: 'answered', answeredOn: on, history: [...c.history, { status: 'answered', on }] }
@@ -103,7 +110,7 @@ export const newDoor = (id: string, sharedText: string, today: string): Door => 
 
 /** Is there a way to write to them now? */
 export const channelIsOpen = (c: CaseRecord) =>
-  c.status !== 'voice_only' && (c.verdict === 'written_open' || c.answeredOn !== null || c.doors.some((d) => d.answer && d.answer.kind !== 'date'))
+  c.status !== 'voice_only' && (c.verdict === 'written_open' || c.answeredOn !== null || c.doors.some((d) => d.answer && opensChannel(d.answer, d.answeredOn!)))
 
 export type TimelineEntry = { on: string } & (
   | { what: 'received' }
@@ -139,7 +146,7 @@ export function firstWrittenAnswer(c: CaseRecord): { on: string; days: number } 
   if (!sent || c.status === 'voice_only') return null
   const on = [
     ...(c.answeredOn ? c.history.filter((h) => h.status === 'answered').map((h) => h.on) : []),
-    ...c.doors.flatMap((d) => (d.answer && d.answer.kind !== 'date' ? [d.answeredOn!] : [])),
+    ...c.doors.flatMap((d) => (d.answer && opensChannel(d.answer, d.answeredOn!) ? [d.answeredOn!] : [])),
   ].filter((day) => day >= sent).sort()[0]
   return on ? { on, days: daysBetween(sent, on) } : null
 }
