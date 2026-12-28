@@ -1,6 +1,6 @@
 Que aporto la skill aws-amplify y donde se ve en el codigo
 Empezo solo con comandos locales (uso-skill.txt). Desde el 24 de diciembre de 2026 hay un entorno "preview"
-en AWS, con datos inventados y el registro cerrado (despliegue-preview.txt, consumo.txt).
+en AWS, con datos inventados y el registro cerrado (prueba-en-aws.txt, consumo.txt).
 
 backend-migrations-create.md      -> migrations/*.sql creadas con "local migration create", nunca a mano
 backend-auth-grants-rls.md,
