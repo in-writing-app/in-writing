@@ -218,3 +218,10 @@ pagina mientras recargaba (igual que el 24 de diciembre); con una espera anadida
 Segunda lectura: 31 OK, 4 fallos. Tres son los explicados arriba. El cuarto, "demo: no llama a nadie [4]", se repitio aparte
 sin sesion y con sesion: 0 peticiones al usar la demo. Lo mas probable es que fueran restos de la pagina anterior del guion.
 "Voice only" tras aceptar, comprobado en la demo publicada. Usuarios de prueba borrados: quedan 0.
+
+== 28 de diciembre de 2026, noche: la demo como portada y las reglas corregidas ==
+Despliegue en preview correcto; 5 migraciones ya aplicadas, ninguna nueva.
+Demo publicada en Chrome, a 1280 y 390 px (teclado, atras, recarga, texto vacio, muy largo y con formato): 100 OK, 0 fallos.
+La primera pasada se corto porque el guion leia la pagina antes de que cargara; con una espera anadida paso entera.
+Enlace de respuesta, permisos y registro cerrado: 47 OK, 0 fallos. Usuarios de prueba borrados: quedan 0.
+La segunda lectura no se repitio: su codigo no ha cambiado desde la prueba anterior del mismo dia.

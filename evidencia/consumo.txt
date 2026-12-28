@@ -21,3 +21,4 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-28 18:45 UTC | antes de desplegar la version del 28 de diciembre | plan FREE | ACTIVE | 119.997937 USD
 2026-12-28 18:50 UTC | tras desplegar y probar la version del 28 de diciembre | plan FREE | ACTIVE | 119.997937 USD
 2026-12-28 19:31 UTC | antes de la medida con 40 textos públicos (40 llamadas a Nova; falta la comprobación posterior) | plan FREE | ACTIVE | 119.997937 USD
+2026-12-28 21:01 UTC | tras la medida con Nova, desplegar en preview la portada nueva y las reglas corregidas, y probarlas | plan FREE | ACTIVE | 119.997937 USD
