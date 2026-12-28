@@ -1,16 +1,26 @@
 // Measures the rules on one set. It reports; it does not fail when the rules miss.
 // With NOVA=1 it adds the second reading, as if the person agreed with everything. The answers are asked for once
 // and kept in answers-SET.json; a call that fails counts as "rules only", as in the app.
+// With TEXTS=file.json the texts are read from that file, outside the repository, and checked against the hashes in
+// the set; nothing of them is written here, and the answers of the model stay beside that file.
 // Run: SET=replies OUT=REGRESSION TITLE="..." npx vitest run --config evaluacion/vitest.config.ts --root .
 import { execFileSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 import { analyseText } from '../src/core/rules'
 import { applyProposals, asLetter, checkProposals, newProposals, SYSTEM } from '../src/core/second'
 
 type Labels = { voice: boolean; written: boolean; closed: boolean; deadline: boolean; verdict: string }
-const { SET = 'development', OUT = '', TITLE = `Result of the rules on ${SET}.json` } = process.env
-const set: (Labels & { id: string; lang: 'en' | 'es'; text: string })[] = JSON.parse(readFileSync(`evaluacion/${SET}.json`, 'utf8'))
+const { TEXTS = '', SET = 'development', OUT = '', TITLE = `Result of the rules on ${SET}.json` } = process.env
+const set: (Labels & { id: string; lang: 'en' | 'es'; text: string; organisation?: string; sha256?: string })[] = JSON.parse(readFileSync(`evaluacion/${SET}.json`, 'utf8'))
+if (TEXTS) {
+  const texts: Record<string, string> = JSON.parse(readFileSync(TEXTS, 'utf8'))
+  for (const r of set) {
+    r.text = texts[r.id]!
+    if (createHash('sha256').update(r.text).digest('hex') !== r.sha256) throw new Error(`${r.id}: not the text that was labelled`)
+  }
+}
 const kinds = ['voice', 'written', 'closed', 'deadline'] as const
 
 type Answer = { id: string; raw?: string; ms?: number; tokens?: [number, number]; error?: string }
@@ -28,7 +38,7 @@ function ask(id: string, text: string): Answer {
     return { id, error: 'call failed' }
   }
 }
-const file = `evaluacion/answers-${SET}.json`
+const file = TEXTS ? TEXTS.replace(/[^/]*$/, `answers-${SET}.json`) : `evaluacion/answers-${SET}.json`
 let answers: Answer[] = []
 if (process.env.NOVA) {
   if (!existsSync(file)) writeFileSync(file, JSON.stringify(set.map((r) => ask(r.id, r.text)), null, 1) + '\n')
@@ -67,7 +77,7 @@ test('measure', { timeout: 400_000 }, () => {
   for (const { r, got } of rows) {
     const bad = kinds.filter((k) => got[k] !== r[k]).map((k) => `${k} ${got[k] ? 'false alarm' : 'missed'}`)
     if (got.verdict !== r.verdict) bad.unshift(`**verdict ${got.verdict}, expected ${r.verdict}**`)
-    if (bad.length) out.push(`- ${r.id}: ${bad.join('; ')}. "${r.text}"`)
+    if (bad.length) out.push(`- ${r.id}: ${bad.join('; ')}. ${TEXTS ? r.organisation : `"${r.text}"`}`)
   }
   if (OUT) writeFileSync(`evaluacion/${OUT}.md`, out.join('\n') + '\n')
   else console.log(out.join('\n'))
