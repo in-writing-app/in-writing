@@ -13,7 +13,7 @@ not legal advice. Every organisation and message in the demo is invented.
 
 ## Try it in 60 seconds
 
-Open the app at `#/demo`. No account; nothing you type is saved or sent.
+The app opens on the demo (`#/demo`). No account; nothing you type is saved or sent.
 
 1. **Read the reply.** The surgery's message is already there. “Please call the surgery at 8am to book” is struck out, and
    “by email” is marked as a channel they closed, not as a way to write.
@@ -122,11 +122,16 @@ accounts and no reply links outside the demo; cases stay in the person's browser
   is worse than the rules alone: it found every demand for a voice (22 of 22, the rules 19), but said “you can
   write” 11 times when that was not true. So the app no longer uses that kind of proposal. With that change the
   same answers give 35 of 40, but we made it after seeing them, so 35 is not a test result.
+- **40 public contact instructions from real organisations: 27 of 40** (English 11/20, Spanish 16/20), and 28 of 40
+  with Nova. Collected from 29 organisations and labelled by an AI agent before measuring, once. Four times it
+  said “you can write” when a call came first. We then fixed those four with general rules, so that set is now
+  used up. It still missed a way to write in 6 of 20. These are web pages, not letters people received, and not a
+  test with users: see `evaluacion/README.md`.
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
 - **In a browser:** no sideways scrolling at 390 px, keyboard focus, text contrast (AA), and no
   movement when the person asks for reduced motion.
 - **Not done:** the CLI's security lint, which needs Docker or psql 16 (the SQL was reviewed by
-  hand); tests with screen reader users; tests with real organisations.
+  hand); tests with screen reader users; tests of the letters and links with real organisations.
 
 ## Privacy
 

@@ -141,3 +141,21 @@ describe('development replies', () => {
     expect(analyseText(r.text, '2026-12-01').verdict).toBe(r.verdict)
   })
 })
+
+// Found with real public instructions (evaluacion/real.json); the wording here is ours.
+describe('a way to write that still needs a call first', () => {
+  it.each([
+    ['Claim by post\nYou need to phone our team to get a form sent to you.\nPost the completed form to PO Box 12.'],
+    ['Start your claim by phone\nThen fill in a form online or by post.'],
+    ['Debe llamar a nuestro equipo para iniciar la solicitud. Después puede enviarla por correo postal.'],
+    ['Te llamamos nosotros\nFormulario de contacto\nTu número de teléfono'],
+    ['Request a call back\nContact form\nYour phone number'],
+    ['Si no pudiera hacerlo a través del formulario electrónico, llame al 900 000 000.'],
+  ])('is not open: %s', (t) => expect(read(t).verdict).toBe('voice_only'))
+  it.each([
+    ['You do not need to call us to get a form. Use the online form.'],
+    ['You need to call us to start, or email help@example.org.'],
+    ['Contact us\nContact form\nYour email'],
+    ['No debe llamar para iniciar la solicitud. Use el formulario web.'],
+  ])('does not close: %s', (t) => expect(read(t).verdict).toBe('written_open'))
+})

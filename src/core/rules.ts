@@ -159,7 +159,7 @@ const NOT_REALLY_NEGATIVE =
 const NEGATION =
   /(?<![\p{L}])(?:not|cannot|cant|(?:ca|do|wo|does|is|are|did|could|was|were|has|have|should|need|must|would)n't|unable|no longer|no|never|nor|neither|avoid|stopped|impossible|dejado de|dejamos de|instead of|rather than|ni|tampoco|nunca|imposible|evite|evitar|ya no|en lugar de|en vez de)(?![\p{L}])/iu
 /** "If you do not call, we will close your case" is a demand. "If you cannot call" is not. */
-const OR_ELSE = /^\W*(?:if you (?:do not|don't|fail to|have not|haven't)|failure to|si no)(?!\p{L})(?! (?:want|wish|have|like|pued|quier|dese|prefier|le es|tien|dispon))/iu
+const OR_ELSE = /^\W*(?:if you (?:do not|don't|fail to|have not|haven't)|failure to|si no)(?!\p{L})(?! (?:want|wish|have|like|pued|pud|quier|dese|prefier|le es|tien|dispon))/iu
 const CLOSED_AFTER =
   /^[^,]{0,45}?(?:\b(?:is|are|was|will|can|do|does|has|have|be|been|being)(?: not|n't| no longer| never| now closed| closed| unavailable| discontinued| unmonitored| switched off| offline| down| out of | suspended| withdrawn)|\b(?:cannot|can't|won't|unavailable|unmonitored|unattended)\b|(?<!\p{L})(?:ya )?no (?:est[áa]n?|se|es|son|ser[áa]n?|admite|acepta|funciona|recibe|tiene)(?!\p{L})|(?<!\p{L})no (?:atendid|supervisad|disponible)|(?<!\p{L})ha dejado de|(?<!\p{L})fuera de servicio|(?<!\p{L})(?:ha sido|est[áa]) (?:cerrado|deshabilitado|desactivado|suspendido))/iu
 const CLOSED_BEFORE = /(?<!\p{L})(?:unmonitored|unattended|closed|withdrawn|discontinued|removed|retired|switched off|hemos (?:cerrado|eliminado|retirado|desactivado|suprimido))(?!\p{L})[^,]{0,30}$/iu
@@ -175,6 +175,13 @@ const BOOKING_TOOL = /form|portal|account|online|web|app|sede|registro|área/iu
 /** Any channel that only sets up a phone call is not one either. */
 const FOR_A_CALL =
   /\b(?:(?:so|and)(?: that)? (?:we|someone|an? \w+)(?: can|'ll| will) (?:call|phone|ring)|(?<!\b(?:will|can|we|we'll|then) )(?:request|arrange|book|ask for|schedule) an? (?:[\w-]+ )?(?:call|call ?back|phone call|visit)|(?:para que|y) (?:(?:le|te|os|les)|(?:un|una|alg[úu]n|nuestr[oa]) \w+ (?:le|te|os|les)) (?:llam|telefone)|(?:solicit|ped|pid|concert)\w+ (?:una|la) (?:llamada|videollamada|visita))/iu
+/** The line above a form can say that it only gets the person a phone call: "We call you", "Te llamamos nosotros". */
+const CALLBACK_HEADING =
+  /(?<!\p{L})(?:(?:te|le|os|les) llamamos|we(?:'ll| will)? (?:call|phone|ring) you|(?:request|get|ask for|arrange) an? call ?back|call me back|ll[áa]m(?:adme|ame|enme|eme))(?!\p{L})[^\n]{0,30}$/iu
+/** "You need to phone us to get a form": what can be posted afterwards does not avoid the call. */
+const CALL_FIRST =
+  /(?<!\p{L})(?:start [^.;\n]{0,30}?by (?:tele)?phone|(?<!not |n't )(?:need to|must|have to) (?:first )?(?:call|phone|ring|telephone) [^.;\n]{0,60}? to (?:get|start|request|obtain|be sent|receive)|(?:inici|empie|comien|empez|comenz)\p{L}* [^.;\n]{0,30}?por tel[ée]fono|(?<!no )(?:debe[ns]?|deber[áa][ns]?|tienen? que|necesitas?) llamar [^.;\n]{0,60}? para (?:obtener|iniciar|solicitar|pedir|recibir|que le env[íi]en))(?!\p{L})/iu
+const PAPERWORK = /form|post|letter|in writing|online|carta|escrito|correo postal/iu
 /** Side doors that do not lead to the person's own case. */
 const OTHER_MATTERS =
   /\b(?:(?:general|other|all other|any other) (?:enquir|quer|question|matter|issue)|unsubscribe|survey|feedback|newsletter|encuesta|darse de baja|dejar de recibir|(?:otras|demás) (?:consultas|cuestiones|gestiones)|consultas generales)/iu
@@ -226,9 +233,15 @@ function plainSentence(text: string, at: number): string {
   return text.slice(start, end < 0 ? text.length : at + end)
 }
 
+/** The last line with words before the one that a position falls in. */
+function lineAbove(text: string, at: number): string {
+  return text.slice(0, text.lastIndexOf('\n', at - 1) + 1).trimEnd().split('\n').at(-1) ?? ''
+}
+
 function findChannels(text: string): Span[] {
   const spans: Span[] = []
   let previousNegated = false
+  const callFirst = text.search(CALL_FIRST) >= 0
   for (const clause of splitClauses(text)) {
     const plain = clause.text.replace(NOT_REALLY_NEGATIVE, (m) => ' '.repeat(m.length))
     const orElse = OR_ELSE.test(plain)
@@ -273,6 +286,8 @@ function findChannels(text: string): Span[] {
       if (isClosed(m) || /(?:no-?reply|do-?not-?reply|noresponder|no-responder)[\w.-]*@/i.test(m.text)) push('closed', m.index, m.text)
       // When in doubt, say nothing: a wrong "you can write to them" costs the person most.
       else if (mentionedOnly || THEY_SEND.test(before) || FOR_A_CALL.test(said) || OTHER_MATTERS.test(said)) continue
+      else if (callFirst && PAPERWORK.test(m.text) && !m.text.includes('@')) continue
+      else if (/form/iu.test(m.text) && CALLBACK_HEADING.test(lineAbove(text, clause.start + m.index))) continue
       else if (BOOKING.test(clause.text) && BOOKING_TOOL.test(m.text)) continue
       else if (/form/iu.test(m.text) && voice.length > 0 && !/(?<!\p{L})(?:or|o|u)(?!\p{L})/iu.test(clause.text)) continue
       else if (/^(?:in writing|por escrito)$/iu.test(m.text) && !PERSON_WRITES.test(clause.text)) continue
