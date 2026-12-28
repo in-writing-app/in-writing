@@ -72,6 +72,8 @@ describe('the demo door', () => {
     const store = demoStore(sampleCases(NOW), [])
     const { token } = await store.createDoor('sample-surgery', 'Please write', NOW)
     expect(await store.answer(token, { kind: 'here', text: 'Please call the surgery on Monday.' })).toBe('ok')
+    expect(await store.caseOf(token)).toBe('sample-surgery')
+    expect(await store.caseOf('another')).toBeNull()
     const c = (await store.list()).find((x) => x.id === 'sample-surgery')!
     expect([c.status, channelIsOpen(c), firstWrittenAnswer(c)]).toEqual(['sent', false, null])
     const overruled = { ...c, status: 'answered' as const, answeredOn: NOW, history: [...c.history, { status: 'answered' as const, on: NOW }] }

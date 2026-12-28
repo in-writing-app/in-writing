@@ -67,7 +67,7 @@ const TEXT = {
 
 const KINDS: DoorAnswer['kind'][] = ['here', 'channel', 'date']
 
-export function DoorPage({ desk, token, demo }: { desk: DoorDesk; token: string; demo: boolean }) {
+export function DoorPage({ desk, token, caseOf }: { desk: DoorDesk; token: string; caseOf?: (token: string) => Promise<string | null> }) {
   const now = today()
   const [view, setView] = useState<DoorView | 'failed' | null>(null)
   const [kind, setKind] = useState<DoorAnswer['kind']>('here')
@@ -78,6 +78,7 @@ export function DoorPage({ desk, token, demo }: { desk: DoorDesk; token: string;
   const [error, setError] = useState('')
   const [sending, setSending] = useState(false)
   const [result, setResult] = useState<DoorResult | null>(null)
+  const [caseId, setCaseId] = useState<string | null>(null)
   const end = useRef<HTMLElement>(null)
 
   useEffect(() => {
@@ -85,6 +86,7 @@ export function DoorPage({ desk, token, demo }: { desk: DoorDesk; token: string;
     desk.open(token).then((v) => live && setView(v), () => live && setView('failed'))
     return () => void (live = false)
   }, [desk, token])
+  useEffect(() => void caseOf?.(token).then(setCaseId), [caseOf, token])
   useEffect(() => {
     if (result) end.current?.querySelector('h1')?.focus()
   }, [result])
@@ -105,7 +107,7 @@ export function DoorPage({ desk, token, demo }: { desk: DoorDesk; token: string;
             <p>{TEXT[l][`${k}Text`]}</p>
           </div>
         ))}
-        {demo && k === 'done' && <p><a href="#/demo/cases">Demo: go back to the person’s cases</a></p>}
+        {caseId && k === 'done' && <p><a href={`#/demo/cases/${caseId}`}>Demo: go back to the person’s case</a></p>}
       </section>
     )
   }

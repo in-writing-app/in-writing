@@ -15,7 +15,7 @@ not legal advice. Every organisation and message in the demo is invented.
 
 Open the app at `#/demo`. No account; nothing you type is saved or sent.
 
-1. **Read the reply.** The surgery's message is already there. “Please call” is struck out, and
+1. **Read the reply.** The surgery's message is already there. “Please call the surgery at 8am to book” is struck out, and
    “by email” is marked as a channel they closed, not as a way to write.
 2. **Look at the letter.** It quotes their own words. You choose how much to say about yourself:
    nothing, that it is an accessibility need, or your own reason.

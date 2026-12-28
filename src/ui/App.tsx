@@ -78,7 +78,7 @@ export function App() {
       )}
       <main id="main" tabIndex={-1}>
         {atDoor ? (
-          desk ? <DoorPage key={id} desk={desk} token={id ?? ''} demo={isDemo} />
+          desk ? <DoorPage key={id} desk={desk} token={id ?? ''} caseOf={isDemo ? demo.caseOf : undefined} />
             : hasBackend ? <section className="panel narrow"><p>Opening the link… / Abriendo el enlace…</p></section>
               : <section className="panel narrow"><p>This copy of In Writing has no server, so it cannot open reply links.</p></section>
         ) : page === 'cases' && id && part === 'record' ? (

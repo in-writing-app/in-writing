@@ -48,7 +48,7 @@ function store(kind: 'demo' | 'browser', shelf: Shelf, sample: Outcome[]): CaseS
  * Sample data in memory. Nothing is saved, and nothing leaves the page: a reply link made here
  * is a demonstration that works only in this tab.
  */
-export function demoStore(cases: CaseRecord[], sample: Outcome[]): CaseStore & DoorDesk {
+export function demoStore(cases: CaseRecord[], sample: Outcome[]): CaseStore & DoorDesk & { caseOf(token: string): Promise<string | null> } {
   let held = cases
   const links = new Map<string, { caseId: string; doorId: string }>()
   const change = (id: string, next: (c: CaseRecord) => CaseRecord) => void (held = held.map((c) => (c.id === id ? next(c) : c)))
@@ -76,6 +76,8 @@ export function demoStore(cases: CaseRecord[], sample: Outcome[]): CaseStore & D
     async revokeDoor(caseId, doorId, today) {
       change(caseId, (c) => ({ ...c, doors: c.doors.map((d) => (d.id === doorId && !d.answer ? { ...d, revokedOn: today } : d)) }))
     },
+    /** Only the demo plays both sides, so only the demo can lead back to the case. */
+    caseOf: async (token) => (await find(token))?.record.id ?? null,
     async open(token) {
       const found = await find(token)
       if (found?.state === 'answered') return { state: 'answered', lang: found.record.lang }
