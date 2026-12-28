@@ -18,3 +18,5 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-24 09:03 UTC | despues de medir reglas + Nova | plan FREE | ACTIVE | 120.0  USD
 2026-12-24 09:03 UTC | antes de conectar Bedrock y desplegar | plan FREE | ACTIVE | 120.0  USD
 2026-12-24 10:41 UTC | tras probar la segunda lectura | plan FREE | ACTIVE | 120.0  USD
+2026-12-28 18:45 UTC | antes de desplegar la version del 28 de diciembre | plan FREE | ACTIVE | 119.997937 USD
+2026-12-28 18:50 UTC | tras desplegar y probar la version del 28 de diciembre | plan FREE | ACTIVE | 119.997937 USD

@@ -210,3 +210,11 @@ La prueba gasto el tope diario comun (100), solo con el contador: en la preview 
 hasta las 00:00 UTC. La demo no depende de ese tope.
 Sin probar: si Nova resiste cartas maliciosas mas elaboradas. Lo que protege es la comprobacion de la cita,
 la falta de herramientas y que la persona decide; no se confia en que el modelo obedezca.
+
+== 28 de diciembre de 2026: version con la vuelta de la demo al caso ==
+Despliegue en preview correcto; 5 migraciones ya aplicadas, ninguna nueva.
+Enlace de respuesta, permisos y registro: 47 OK, 0 fallos. La primera pasada se corto en el paso 12 porque el guion leia la
+pagina mientras recargaba (igual que el 24 de diciembre); con una espera anadida paso entera.
+Segunda lectura: 31 OK, 4 fallos. Tres son los explicados arriba. El cuarto, "demo: no llama a nadie [4]", se repitio aparte
+sin sesion y con sesion: 0 peticiones al usar la demo. Lo mas probable es que fueran restos de la pagina anterior del guion.
+"Voice only" tras aceptar, comprobado en la demo publicada. Usuarios de prueba borrados: quedan 0.
