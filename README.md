@@ -159,6 +159,12 @@ accounts and no reply links outside the demo; cases stay in the person's browser
 - Someone who compares the directory from one week to the next may still learn a little.
 - The app cannot make anyone answer. It makes answering easy, and keeps the dates.
 
+## How this was made
+
+An AI coding agent built this app under a person's direction, and its commits say so.
+For privacy, the authors' names and email addresses in the commit history were replaced with “In Writing”, and
+one local folder path was shortened. The dates, the order and everything else in the commits are the originals.
+
 ## Licence
 
 MIT. See `LICENSE`. The typeface, Atkinson Hyperlegible, comes from the `@fontsource` package
