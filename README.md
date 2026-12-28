@@ -11,6 +11,8 @@ organisation a door it can open in one minute, and keeps a dated record of what 
 For the AWS “Amplify Your Ideas” competition, category Social Good. Not for emergencies, and
 not legal advice. Every organisation and message in the demo is invented.
 
+![The demo: the surgery's reply on the left; on the right, “Please call the surgery at 8am to book” struck out and “by email” marked as closed](capturas/escritorio.png)
+
 ## Try it in 60 seconds
 
 The app opens on the demo (`#/demo`). No account; nothing you type is saved or sent.
