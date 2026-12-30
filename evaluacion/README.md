@@ -10,6 +10,8 @@ and labelled by an AI agent. Their words are not copied here; only the address, 
 | The same, without its “you can write” proposals | 40 | Same answers, counted again after we changed the app because of them ([result](RESULT-5-after-the-change.md)) | not an evaluation (35/40) |
 | **`real.json`** | 40 | **Real public web pages**, 29 organisations, labelled first, measured once ([result](RESULT-6-real-rules.md)) | **27/40** |
 | `real.json` plus Amazon Nova Lite | 40 | Once, with the app's filter, agreeing with every proposal ([result](RESULT-6-real-with-nova.md)) | 28/40 |
+| **`real2.json`** | 81 | **New public web pages, organisations not used before.** Labelled first, rules frozen at `reglas-congeladas-2`, measured once ([protocol](PROTOCOL-7.md), [result](RESULT-7-real2-rules.md)). It said “you can write” in **0 of the 38** with no way to write (95 % interval 0–9 %). It did not see 15 of the 43 ways to write: the letter then asks for one | **59/81** |
+| `real2-dev.json` | 41 | The other passages of the same collection, used to improve the rules | not an evaluation (40/41) |
 | `replies.json`, first run | 40 | Starting point, before the rules were improved ([result](RESULT-1-baseline.md)) | 23/40 |
 | `development.json` | 64 | Written to improve the rules ([result](RESULT-2-development.md)) | not an evaluation |
 | `replies.json`, again | 40 | Checks that nothing got worse; the rules had been corrected against these ([result](RESULT-2-regression.md)) | not an evaluation |
