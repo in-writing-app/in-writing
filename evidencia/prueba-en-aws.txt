@@ -225,3 +225,15 @@ Demo publicada en Chrome, a 1280 y 390 px (teclado, atras, recarga, texto vacio,
 La primera pasada se corto porque el guion leia la pagina antes de que cargara; con una espera anadida paso entera.
 Enlace de respuesta, permisos y registro cerrado: 47 OK, 0 fallos. Usuarios de prueba borrados: quedan 0.
 La segunda lectura no se repitio: su codigo no ha cambiado desde la prueba anterior del mismo dia.
+
+== 30 de diciembre de 2026, noche: production, https://in-writing.amplify.app ==
+Desplegada la version congelada desde la copia limpia (445 pruebas y compilacion correctas antes). 5 migraciones aplicadas.
+Demo en Chrome, a 1280 y 390 px: 100 OK, 0 fallos. Es la portada, sin sesion.
+Texto marcado en todos los campos de la demo: 0 peticiones tras cargar, nada en el navegador y nada tras recargar.
+Enlace de respuesta, permisos y aislamiento entre dos personas inventadas: 47 OK, 0 fallos.
+Alta por la API: rechazada (400, EMAIL_PASSWORD_SIGN_UP_DISABLED). Sin sesion: las 3 tablas 401 y la segunda lectura 401.
+Segunda lectura: 32 OK, 3 fallos. Son los mismos tres del guion, ya explicados arriba, y no de la app: el cortafuegos corto
+con 403 la carta con <img onerror>; la captura pone "Voice only" tras aceptar; y 4 lecturas reales + 6 = 10, el tope. El guion
+queda corregido, sin repetir: la prueba gasta el tope diario de 100 lecturas, que vuelve a cero a las 00:00 UTC.
+Lo que sirve la web, revisado: sin nombres, rutas, correos ni claves privadas. La clave publicable va en el JavaScript, como debe.
+Usuarios de prueba borrados: quedan 0. Sus casos se borran con ellos. No se consulto la base por SQL (hace falta Docker).

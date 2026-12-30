@@ -26,3 +26,5 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-30 17:04 UTC | antes de desplegar en preview la version del 30 de diciembre | plan FREE ACTIVE 119.995916 USD
 2026-12-30 17:04 UTC | despues de desplegarla | plan FREE ACTIVE 119.995916 USD
 2026-12-30 17:20 UTC | revision previa a produccion, solo lectura; NADA desplegado | plan FREE ACTIVE 119.995916 USD
+2026-12-30 21:31 UTC | justo antes de desplegar en production | plan FREE ACTIVE 119.995916 USD
+2026-12-30 21:35 UTC | tras desplegar en production y probarla (AWS puede tardar en reflejar el gasto) | plan FREE ACTIVE 119.995916 USD

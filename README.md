@@ -2,6 +2,8 @@
 
 **They said “call us”. Answer in writing.**
 
+**Open the app: <https://in-writing.amplify.app>**. No account needed.
+
 > “Please call the surgery at 8am to book. We cannot arrange appointments by email.”
 
 If you are deaf, if you stammer, or if you cannot rely on the phone, that sentence is a closed
@@ -15,7 +17,7 @@ not legal advice. Every organisation and message in the demo is invented.
 
 ## Try it in 60 seconds
 
-The app opens on the demo (`#/demo`). No account; nothing you type is saved or sent.
+<https://in-writing.amplify.app> opens on the demo. No account; nothing you type is saved or sent.
 
 1. **Read the reply.** The surgery's message is already there. “Please call the surgery at 8am to book” is struck out, and
    “by email” is marked as a channel they closed, not as a way to write.
@@ -56,7 +58,7 @@ Browser (React, static files on Amplify Hosting)
         │      calls Amazon Nova Lite on Amazon Bedrock, checks every quote
         ▼
 Amplify Gen 3 backend
-  sign-in           email and password; new accounts closed in this test version
+  sign-in           email and password; new accounts closed in this version
   data API          every request runs as the signed-in person
   Postgres          cases · case_events · reply_links, with row level security
         ▲
