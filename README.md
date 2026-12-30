@@ -135,7 +135,7 @@ accounts and no reply links outside the demo; cases stay in the person's browser
   in 7 of those it said “voice only”. An AI agent collected and labelled these too:
   see `evaluacion/RESULT-7-real2-rules.md`.
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
-- **Accessibility:** the whole demo with the keyboard only in Firefox, also with forced high-contrast colours; and in
+- **Accessibility:** the whole demo with the keyboard only in Firefox and Safari, in Firefox also with forced high-contrast colours; and in
   Chrome focus, names, headings, text contrast (AA) and zoom to 400 %. What failed, what we fixed and what we did not
   test is in `evidencia/accesibilidad.md` (Spanish).
 - **Not done:** the CLI's security lint, which needs Docker or psql 16 (the SQL was reviewed by

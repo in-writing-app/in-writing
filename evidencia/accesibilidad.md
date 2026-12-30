@@ -9,6 +9,10 @@ externa ni una certificación, y no la ha hecho una persona que use lector de pa
 |---|---|
 | Firefox 162.0.2 real, demo completa solo con teclado: ejemplo, error, lectura, motivo, copiar, guardar, crear la puerta, responder y volver | 35 de 35 tras corregir |
 | Lo mismo con colores forzados de alto contraste y movimiento reducido | 35 de 35 tras corregir |
+| Safari 27.3.1 real, la misma demo completa solo con teclado (Opción+Tab) | Completada; 33 de 35 comprobaciones. Las otras 2 (contorno del foco en los dos últimos controles) quedaron sin confirmar: la ventana de prueba ya no estaba delante |
+| Safari, 1280 y 390 px de ancho, 3 pantallas | Sin desplazamiento horizontal |
+| Safari: atrás, adelante, recarga, copiar y descarga del calendario | Funcionan; sin errores de JavaScript |
+| Safari: texto pegado en la demo | Ninguna petición nueva, nada en almacenamiento, cookies ni dirección; desaparece al recargar |
 | Chrome, 5 pantallas: orden y visibilidad del foco, nombres, encabezados, ids, contraste 4,5:1 y 3:1 | Sin fallos |
 | Chrome, zoom al 200 % y al 400 % | Sin desplazamiento horizontal ni controles de menos de 24 px |
 
@@ -20,6 +24,9 @@ Leído en los avisos (`role=status` y `role=alert`), las etiquetas y el foco de 
 - La frase que pide voz lleva delante "asks for your voice", así que no depende del color ni del tachado.
 - Errores: se anuncian y quedan unidos al campo. Copiar: "Copied." La puerta: "Written channel open" cuando se abre.
 
+En Safari, con sus ajustes de fábrica, Tab solo recorre campos de texto y poco más; para llegar a botones y enlaces hay que usar
+Opción+Tab. Es una decisión de Safari, no de la app, y no se cambió.
+
 ## Fallos encontrados y corregidos
 
 1. Al elegir un ejemplo cambiaba el resultado sin que un lector de pantalla lo supiera.
@@ -29,5 +36,5 @@ Leído en los avisos (`role=status` y `role=alert`), las etiquetas y el foco de 
 ## No probado
 
 - **VoiceOver.** Se encendió, pero se cerró durante la prueba y no quedó registro de lo que leyó. No cuenta como prueba.
-- **Safari.** Necesita que la persona dueña del Mac active la automatización.
+- **Papel en Safari.** Se comprobó que el botón pide imprimir y cómo queda la hoja con los estilos de papel en pantalla; no se abrió el diálogo ni se imprimió.
 - **NVDA, JAWS, TalkBack y personas usuarias reales.**
