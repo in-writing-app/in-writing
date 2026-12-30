@@ -211,10 +211,10 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
         </form>
 
         <div>
-          <h2 ref={result} tabIndex={-1} aria-describedby={analysis ? 'verdict' : undefined}>What it says</h2>
+          <h2 ref={result} tabIndex={-1} aria-describedby={analysis ? 'found' : undefined}>What it says</h2>
           {analysis ? (
             <>
-              <div id="verdict" className={`verdict ${analysis.verdict}`}>
+              <div id="found" className={`verdict ${analysis.verdict}`}>
                 <strong>{verdictFor(analysis).title}</strong>
                 <p>{verdictFor(analysis).text}</p>
               </div>
