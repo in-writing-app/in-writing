@@ -237,3 +237,5 @@ con 403 la carta con <img onerror>; la captura pone "Voice only" tras aceptar; y
 queda corregido, sin repetir: la prueba gasta el tope diario de 100 lecturas, que vuelve a cero a las 00:00 UTC.
 Lo que sirve la web, revisado: sin nombres, rutas, correos ni claves privadas. La clave publicable va en el JavaScript, como debe.
 Usuarios de prueba borrados: quedan 0. Sus casos se borran con ellos. No se consulto la base por SQL (hace falta Docker).
+22:41: segundo despliegue en production, solo con la frase de la pagina de cuenta cambiada («New accounts are closed...»).
+Repetido: demo 100 OK, 0 fallos; nada enviado ni guardado; alta rechazada (400); tablas y segunda lectura sin sesion, 401.
