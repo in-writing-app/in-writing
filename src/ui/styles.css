@@ -58,6 +58,7 @@ legend { padding: 0; margin-bottom: 0.5rem; }
 .row { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
 .small { font-size: 0.9375rem; color: var(--soft); }
 #request-hint { margin: -0.6rem 0 1rem; }
+#reply-privacy { margin-bottom: 0.9rem; }
 
 .button { font: inherit; font-weight: 700; min-height: 2.9rem; padding: 0.5rem 1.15rem; border: 2px solid var(--blue); border-radius: 2px; background: var(--blue); color: #fff; cursor: pointer; }
 .button:hover { background: #173ca6; border-color: #173ca6; }
@@ -169,3 +170,16 @@ a.button { display: inline-flex; align-items: center; text-decoration: none; }
 .proposals li:last-child { border: 0; }
 .proposals blockquote { margin: 0 0 0.4rem; padding-left: 0.8rem; border-left: 4px solid var(--blue); }
 .proposals .actions { margin-top: 0.6rem; }
+
+/* High contrast removes our colours, so every kind of mark gets its own line and the text keeps the system colour. */
+@media (forced-colors: active) {
+  .mark { border: 1px solid; }
+  mark.mark { background: Mark; color: MarkText; text-decoration-color: MarkText; }
+  .mark.written { border-width: 2px; }
+  .mark.maybe { border: 0; }
+  .mark.deadline { border-style: double; border-width: 3px; }
+  .mark.reference { border-style: dotted; }
+  .verdict, .panel { border: 1px solid CanvasText; }
+  nav a:not([aria-current]) { border-color: Canvas; }
+  .second[aria-pressed='true'] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}

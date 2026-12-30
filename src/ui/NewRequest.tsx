@@ -48,20 +48,33 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
   const [edited, setEdited] = useState<string | null>(null)
   const [undo, setUndo] = useState<string | null>(null)
   const [saveError, setSaveError] = useState('')
+  const [picked, setPicked] = useState('')
   const [saving, setSaving] = useState(false)
   const result = useRef<HTMLHeadingElement>(null)
 
   async function read(value: string, on: string, focus: boolean) {
     if (!value.trim()) {
       setMessage('Paste their reply first.')
+      document.getElementById('reply')?.focus()
       return
     }
     setMessage('')
-    setAnalysis(await analyser.analyse(value, on))
+    const found = await analyser.analyse(value, on)
+    setAnalysis(found)
     setReading((n) => n + 1)
     setEdited(null)
     setUndo(null)
     if (focus) requestAnimationFrame(() => result.current?.focus())
+    return found
+  }
+
+  /** A sample changes the page while the focus stays on its button, so a screen reader has to be told. */
+  async function pick(s: (typeof SAMPLE_REPLIES)[number]) {
+    setText(s.text(now))
+    setEntity(s.entity)
+    setReceivedOn(now)
+    const found = await read(s.text(now), now, false)
+    if (found) setPicked(`${s.label}. ${verdictFor(found).title}. ${verdictFor(found).text}`)
   }
 
   useEffect(() => {
@@ -145,18 +158,14 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
                   type="button"
                   className="button second"
                   aria-pressed={s.entity === entity && s.text(now) === text}
-                  onClick={() => {
-                    setText(s.text(now))
-                    setEntity(s.entity)
-                    setReceivedOn(now)
-                    void read(s.text(now), now, false)
-                  }}
+                  onClick={() => void pick(s)}
                 >
                   {s.label}
                 </button>
               ))}
             </div>
           )}
+          <p role="status" className="sr-only">{picked}</p>
           <label htmlFor="reply">Paste it here, in English or Spanish</label>
           <textarea
             id="reply"
@@ -165,9 +174,11 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
             value={text}
             autoComplete="off"
             spellCheck={false}
+            aria-invalid={message ? true : undefined}
             aria-describedby={demo ? 'reply-privacy reply-error' : 'reply-error'}
             onChange={(e) => {
               setText(e.target.value)
+              setMessage('')
               setAnalysis(null)
             }}
           />
@@ -200,10 +211,10 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
         </form>
 
         <div>
-          <h2 ref={result} tabIndex={-1}>What it says</h2>
+          <h2 ref={result} tabIndex={-1} aria-describedby={analysis ? 'verdict' : undefined}>What it says</h2>
           {analysis ? (
             <>
-              <div className={`verdict ${analysis.verdict}`}>
+              <div id="verdict" className={`verdict ${analysis.verdict}`}>
                 <strong>{verdictFor(analysis).title}</strong>
                 <p>{verdictFor(analysis).text}</p>
               </div>
