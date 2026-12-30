@@ -25,3 +25,4 @@ Credito del plan gratuito en cada comprobacion (AWS puede tardar horas en reflej
 2026-12-30 17:10 UTC | revision de costes, solo lectura; nada desplegado desde el 28 | plan FREE | ACTIVE | 119.995916 USD | fin del plan 2027-06-23
 2026-12-30 17:04 UTC | antes de desplegar en preview la version del 30 de diciembre | plan FREE ACTIVE 119.995916 USD
 2026-12-30 17:04 UTC | despues de desplegarla | plan FREE ACTIVE 119.995916 USD
+2026-12-30 17:20 UTC | revision previa a produccion, solo lectura; NADA desplegado | plan FREE ACTIVE 119.995916 USD
