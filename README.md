@@ -129,11 +129,17 @@ accounts and no reply links outside the demo; cases stay in the person's browser
   said “you can write” when a call came first. We then fixed those four with general rules, so that set is now
   used up. It still missed a way to write in 6 of 20. These are web pages, not letters people received, and not a
   test with users: see `evaluacion/README.md`.
+- **81 more real passages, from organisations not used before: 59 of 81** (English 30/46, Spanish 29/35), measured
+  once, with the rules frozen and committed first. **It never said “you can write” when that was not true: 0 of 38**
+  (95 % interval 0–9 %). The price is caution: it did not see a way to write in 15 of 43, most of them in English, and
+  in 7 of those it said “voice only”. An AI agent collected and labelled these too:
+  see `evaluacion/RESULT-7-real2-rules.md`.
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
-- **In a browser:** no sideways scrolling at 390 px, keyboard focus, text contrast (AA), and no
-  movement when the person asks for reduced motion.
+- **Accessibility:** the whole demo with the keyboard only in Firefox, also with forced high-contrast colours; and in
+  Chrome focus, names, headings, text contrast (AA) and zoom to 400 %. What failed, what we fixed and what we did not
+  test is in `evidencia/accesibilidad.md` (Spanish).
 - **Not done:** the CLI's security lint, which needs Docker or psql 16 (the SQL was reviewed by
-  hand); tests with screen reader users; tests of the letters and links with real organisations.
+  hand); tests with a screen reader or with people who use one; tests of the letters and links with real organisations.
 
 ## Privacy
 
