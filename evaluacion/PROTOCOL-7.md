@@ -54,3 +54,14 @@ The definitions in `README.md`, with these points made explicit:
   rules are frozen at a git tag. Then they are measured once.
 - The first figure is false “you can write” out of the passages with no way to write. The rest: verdicts right, ways to
   write not seen, by language, with 95 % Wilson intervals.
+
+## What was collected (added before the app read anything)
+
+122 passages from 66 organisations: 41 for development (`real2-dev.json`) and 81 held out (`real2.json`). In the
+held-out set, 38 have no way to write. Candidates outside 150 to 1,500 characters were left out. `voice` was labelled
+only through the verdict: a passage with a way to write is not marked for the voice it may also ask for.
+
+Organisations added to the list, same four sectors: Glenwood, Southside Road Surgery, two surgeries on practice365.co.uk,
+Utilita, Yorkshire Building Society, Skipton Building Society, TSB, the hospitals Fundación Alcorcón, Niño Jesús, Infanta
+Sofía and Severo Ochoa, Principado de Asturias, imagin, the councils of Donostia, Pamplona and Logroño, EMASA, EMACSA,
+EMIVASA, Giahsa, Nedgia, e-distribución, Factorenergia, Lucera and Goiener.
