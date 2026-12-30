@@ -1,6 +1,6 @@
 # How well do the rules read a reply?
 
-Every reply here is invented, except in `real.json`: public contact instructions from real organisations, collected
+Every reply here is invented, except in `real.json`, `real2.json` and `real2-dev.json`: public contact instructions from real organisations, collected
 and labelled by an AI agent. Their words are not copied here; only the address, date, hash, labels and result are.
 
 | Set | Replies | What it is | Verdict right |

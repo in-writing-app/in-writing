@@ -13,8 +13,17 @@ import { CopyButton, Legend, MarkedText, PageTitle, Schedule, VERDICT, verdictFo
 const DISCLOSURE: { value: Disclosure; label: string; hint: string }[] = [
   { value: 'nothing', label: 'Nothing about me', hint: 'The letter only asks for an answer in writing.' },
   { value: 'need', label: 'That it is an accessibility need', hint: 'One sentence. No details.' },
-  { value: 'reason', label: 'My reason', hint: 'You write it. It goes in the letter and is saved with the case.' },
+  { value: 'reason', label: 'My reason', hint: 'You choose it. It goes in the letter and is saved with the case.' },
 ]
+
+/** General reasons, so nobody has to describe their health to be heard. In the language of the letter. */
+const REASONS: { label: string; en: string; es: string }[] = [
+  { label: 'I cannot use the phone', en: 'I cannot use the phone.', es: 'No puedo usar el teléfono.' },
+  { label: 'I cannot rely on phone calls', en: 'I cannot rely on phone calls.', es: 'Las llamadas de teléfono no son un medio fiable para mí.' },
+  { label: 'I need time to read and answer', en: 'I need time to read and answer.', es: 'Necesito tiempo para leer y contestar.' },
+  { label: 'I need a written record', en: 'I need a written record of what is said.', es: 'Necesito que quede constancia por escrito.' },
+]
+const OWN_WORDS = 'own'
 
 const analyser: ReplyAnalyser = rulesAnalyser
 
@@ -33,7 +42,8 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
   const [request, setRequest] = useState('')
   const [name, setName] = useState('')
   const [disclosure, setDisclosure] = useState<Disclosure>('nothing')
-  const [reason, setReason] = useState('')
+  const [reasonChoice, setReasonChoice] = useState('0')
+  const [ownReason, setOwnReason] = useState('')
   /** The person's own wording. Null means the letter is still the automatic one. */
   const [edited, setEdited] = useState<string | null>(null)
   const [undo, setUndo] = useState<string | null>(null)
@@ -59,6 +69,7 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
     // Only once, when the demo opens.
   }, [])
 
+  const reason = reasonChoice === OWN_WORDS ? ownReason : REASONS[Number(reasonChoice)]![analysis?.lang ?? 'en']
   const letter = analysis && writeLetter({ ...analysis, request, disclosure, reason, name })
   const body = edited ?? letter?.body ?? ''
 
@@ -152,17 +163,24 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
             rows={11}
             maxLength={20000}
             value={text}
-            aria-describedby="reply-error"
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby={demo ? 'reply-privacy reply-error' : 'reply-error'}
             onChange={(e) => {
               setText(e.target.value)
               setAnalysis(null)
             }}
           />
+          {demo && (
+            <p id="reply-privacy" className="small">
+              The samples are enough to try it. If you paste a real reply, first take out names, numbers and health details. It stays in this tab and goes when you close it.
+            </p>
+          )}
           <p id="reply-error" className="error" role="alert">{message}</p>
           <div className="row">
             <div>
               <label htmlFor="entity">Who sent it?</label>
-              <input id="entity" maxLength={200} value={entity} onChange={(e) => (setEntity(e.target.value), setSaveError(''))} />
+              <input id="entity" autoComplete="off" maxLength={200} value={entity} onChange={(e) => (setEntity(e.target.value), setSaveError(''))} />
             </div>
             <div>
               <label htmlFor="received">Day you got it</label>
@@ -224,8 +242,20 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
                 ))}
                 {disclosure === 'reason' && (
                   <div className="indent">
-                    <label htmlFor="reason">Your reason, in your words</label>
-                    <textarea id="reason" rows={3} maxLength={2000} value={reason} onChange={(e) => change(() => setReason(e.target.value), 'privacy')} />
+                    <label htmlFor="reason-choice">Your reason</label>
+                    <select id="reason-choice" value={reasonChoice} onChange={(e) => change(() => setReasonChoice(e.target.value), 'privacy')}>
+                      {REASONS.map((r, i) => (
+                        <option key={r.label} value={i}>{r.label}</option>
+                      ))}
+                      <option value={OWN_WORDS}>Write it in my own words</option>
+                    </select>
+                    {reasonChoice === OWN_WORDS && (
+                      <>
+                        <label htmlFor="reason">Your reason, in your words</label>
+                        <textarea id="reason" rows={3} maxLength={2000} autoComplete="off" aria-describedby="reason-hint" value={ownReason} onChange={(e) => change(() => setOwnReason(e.target.value), 'privacy')} />
+                        <p id="reason-hint" className="small">You do not have to name a condition or give medical details.</p>
+                      </>
+                    )}
                   </div>
                 )}
               </fieldset>
@@ -234,13 +264,14 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
                 id="request"
                 rows={2}
                 maxLength={1000}
+                autoComplete="off"
                 value={request}
                 aria-describedby="request-hint"
                 onChange={(e) => change(() => setRequest(e.target.value))}
               />
               <p id="request-hint" className="small">Write it in {analysis.lang === 'es' ? 'Spanish' : 'English'}, the language of the letter. We do not translate it.</p>
               <label htmlFor="name">Name to sign with (optional)</label>
-              <input id="name" maxLength={120} autoComplete="name" value={name} onChange={(e) => change(() => setName(e.target.value))} />
+              <input id="name" maxLength={120} autoComplete={demo ? 'off' : 'name'} value={name} onChange={(e) => change(() => setName(e.target.value))} />
 
               <details>
                 <summary>Correct what we found</summary>
@@ -254,7 +285,7 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
                 <div className="row">
                   <div>
                     <label htmlFor="reference">Reference</label>
-                    <input id="reference" maxLength={100} value={analysis.reference ?? ''} onChange={(e) => correct({ reference: e.target.value || null })} />
+                    <input id="reference" autoComplete="off" maxLength={100} value={analysis.reference ?? ''} onChange={(e) => correct({ reference: e.target.value || null })} />
                   </div>
                   <div>
                     <label htmlFor="deadline">Deadline</label>
@@ -273,7 +304,7 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
               <h2 id="letter-title">Your letter</h2>
               <p><span className="small">Subject</span><br /><span lang={analysis.lang}>{letter.subject}</span></p>
               <label htmlFor="letter">Letter (you can change it)</label>
-              <textarea id="letter" className="letter" rows={20} maxLength={20000} lang={analysis.lang} value={body} onChange={(e) => (setEdited(e.target.value), setUndo(null))} />
+              <textarea id="letter" className="letter" autoComplete="off" rows={20} maxLength={20000} lang={analysis.lang} value={body} onChange={(e) => (setEdited(e.target.value), setUndo(null))} />
               <div role="status">
                 {undo !== null && (
                   <p className="notice">

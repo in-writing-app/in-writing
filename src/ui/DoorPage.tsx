@@ -155,16 +155,16 @@ export function DoorPage({ desk, token, caseOf }: { desk: DoorDesk; token: strin
           {kind === 'here' && (
             <>
               <label htmlFor="answer">{t.yourAnswer}</label>
-              <textarea id="answer" rows={8} maxLength={MAX_ANSWER} value={text} onChange={(e) => setText(e.target.value)} />
+              <textarea id="answer" autoComplete="off" rows={8} maxLength={MAX_ANSWER} value={text} onChange={(e) => setText(e.target.value)} />
               <div role="status">{text && asksForVoice(text, now) && <p className="notice">{t.voice}</p>}</div>
             </>
           )}
           {kind === 'channel' && (
             <>
               <label htmlFor="channel">{t.channelLabel}</label>
-              <input id="channel" maxLength={300} value={channel} onChange={(e) => setChannel(e.target.value)} />
+              <input id="channel" autoComplete="off" maxLength={300} value={channel} onChange={(e) => setChannel(e.target.value)} />
               <label htmlFor="contact">{t.contact}</label>
-              <input id="contact" maxLength={200} value={contact} onChange={(e) => setContact(e.target.value)} />
+              <input id="contact" autoComplete="off" maxLength={200} value={contact} onChange={(e) => setContact(e.target.value)} />
             </>
           )}
           {kind === 'date' && (

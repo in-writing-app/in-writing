@@ -133,7 +133,7 @@ export function DoorPanel({ store, record: c, base, onChange }: { store: CaseSto
         >
           <p>Put a link in your letter. They open it, without an account, and answer in writing. Their answer goes into this case.</p>
           <label htmlFor="shared">What they will see (you choose every word)</label>
-          <textarea id="shared" rows={5} maxLength={MAX_SHARED} lang={c.lang} value={shared} onChange={(e) => setShared(e.target.value)} />
+          <textarea id="shared" autoComplete="off" rows={5} maxLength={MAX_SHARED} lang={c.lang} value={shared} onChange={(e) => setShared(e.target.value)} />
           <p className="small">One answer per link. It stops working after {LINK_DAYS} days, or when you withdraw it.</p>
           <button className="button after">Preview</button>
         </form>

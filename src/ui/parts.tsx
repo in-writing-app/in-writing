@@ -130,7 +130,8 @@ export function CopyButton({ text, label }: { text: string; label: string }) {
   )
 }
 
-/** Moves focus to the page heading after navigation, so a screen reader starts there. */
+/** `title` goes to the browser history, so it must never carry a name the person typed.
+ * Moves focus to the page heading after navigation, so a screen reader starts there. */
 export function PageTitle({ children, title }: { children: ReactNode; title: string }) {
   const ref = useRef<HTMLHeadingElement>(null)
   useEffect(() => {

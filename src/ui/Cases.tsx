@@ -102,7 +102,7 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
     <>
       <div className="intro">
         <p><a href={`${base}/cases`}>My cases</a></p>
-        <PageTitle title={c.entity}>{c.entity}</PageTitle>
+        <PageTitle title="Case">{c.entity}</PageTitle>
         <p>
           <span className={`status ${c.status}`}>{STATUS_LABEL[c.status]}</span>
           {c.reference && <> Reference {c.reference}</>}

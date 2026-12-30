@@ -47,6 +47,28 @@ cambiada en el código) o **cambiar** (pendiente en el vídeo).
   página. Sí lo envía a la función que abre el enlace.
 - **Enlace de vista previa:** cualquiera que lo tenga abre la web y la demo. Los datos exigen cuenta.
 
+## Datos personales en la demo pública (30 de diciembre de 2026)
+
+Prueba: Chrome con un perfil vacío, la versión compilada y una marca inventada escrita en todos los campos; después se buscó esa marca.
+
+| Sitio | Resultado |
+|---|---|
+| Red después de cargar la página | 0 peticiones, incluso al guardar el caso |
+| localStorage, sessionStorage, IndexedDB, cachés, cookies, service worker | Vacíos |
+| Dirección, estado del historial, consola | Sin la marca |
+| Título de la pestaña, que queda en el historial del navegador | **Fallo corregido**: llevaba el nombre de la organización; ahora dice "Case" |
+| Autocompletado | Desactivado en todos los campos de texto de la demo |
+| Después de recargar | No queda nada |
+
+La demo abre con una carta inventada. Junto al campo libre se pide quitar nombres, números y datos de salud. El
+motivo se elige entre cuatro frases generales; el texto libre aparece solo si la persona lo pide.
+
+Límites: la persona puede copiar la carta o imprimirla, y eso ya depende de ella. No se puede controlar lo que hagan las extensiones o
+el corrector del navegador; el corrector está desactivado en el campo de la carta recibida.
+
+Sin cuenta, en AWS: no se leen ni escriben casos, no se crean enlaces y la segunda lectura responde 401
+(`prueba-en-aws.txt`). Quien tiene un enlace de respuesta creado por una cuenta sí puede enviar una sola respuesta: es su función.
+
 ## Vídeo (segunda versión)
 
 | Frase exacta | Comprobación |
