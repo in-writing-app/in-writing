@@ -3,7 +3,7 @@ import { applyProposals, checkProposals, newProposals, SECOND_READING_MAX, type 
 import type { Analysis } from '../core/types'
 import { RECORDED } from '../data/recorded'
 import type { SecondReader } from '../data/secondReading'
-import { VERDICT } from './parts'
+import { verdictFor } from './parts'
 
 const SAYS: Record<Proposal['kind'], string> = {
   voice: 'This asks for your voice or a visit',
@@ -81,13 +81,13 @@ export function SecondReading({ text, analysis, read, onAgree }: { text: string;
               <p>It can be wrong too. These are their exact words. Nothing changes unless you agree.</p>
               <ul className="proposals">
                 {found.map(({ proposal: p, answer }, i) => {
-                  const next = applyProposals(analysis, [p]).verdict
+                  const next = verdictFor(applyProposals(analysis, [p])).title
                   return (
                     <li key={`${p.kind}${p.start}`}>
                       <blockquote lang={analysis.lang}>{p.text}</blockquote>
                       <p>
                         <strong>{SAYS[p.kind]}.</strong>
-                        {answer === null && next !== analysis.verdict && <> If you agree, the result changes to “{VERDICT[next].title}”.</>}
+                        {answer === null && next !== verdictFor(analysis).title && <> If you agree, the result changes to “{next}”.</>}
                       </p>
                       {answer === null ? (
                         <div className="actions">

@@ -8,7 +8,7 @@ import { SAMPLE_REPLIES } from '../data/sample'
 import type { SecondReader } from '../data/secondReading'
 import type { CaseStore } from '../data/store'
 import { SecondReading } from './SecondReading'
-import { CopyButton, Legend, MarkedText, PageTitle, Schedule, VERDICT } from './parts'
+import { CopyButton, Legend, MarkedText, PageTitle, Schedule, VERDICT, verdictFor } from './parts'
 
 const DISCLOSURE: { value: Disclosure; label: string; hint: string }[] = [
   { value: 'nothing', label: 'Nothing about me', hint: 'The letter only asks for an answer in writing.' },
@@ -186,8 +186,8 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
           {analysis ? (
             <>
               <div className={`verdict ${analysis.verdict}`}>
-                <strong>{VERDICT[analysis.verdict].title}</strong>
-                <p>{VERDICT[analysis.verdict].text}</p>
+                <strong>{verdictFor(analysis).title}</strong>
+                <p>{verdictFor(analysis).text}</p>
               </div>
               <MarkedText text={text} spans={analysis.spans} />
               {(demo || secondReader) && (
@@ -197,7 +197,7 @@ export function NewRequest({ store, base, secondReader }: { store: CaseStore; ba
           ) : (
             <p>Press “Read the reply”. We mark these parts in their own words:</p>
           )}
-          <Legend />
+          <Legend maybe={analysis?.spans.some((s) => s.kind === 'maybe')} />
         </div>
       </section>
 

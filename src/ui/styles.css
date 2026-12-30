@@ -90,6 +90,7 @@ p + label, p + .received { margin-top: 0.9rem; }
 .mark { color: inherit; padding: 0.08em 0.2em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .mark.voice { background: var(--voice); text-decoration: line-through; text-decoration-color: var(--bad); text-decoration-thickness: 2px; }
 .mark.written { background: var(--written); font-weight: 700; }
+.mark.maybe { background: #fff; outline: 2px dashed #2b7a48; outline-offset: -1px; }
 .mark.closed { background: var(--closed); text-decoration: underline dotted; }
 .mark.deadline { background: var(--deadline); }
 .mark.reference { background: var(--reference); }

@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { formatDate } from '../core/dates'
 import { toIcs } from '../core/ics'
 import { COMPLAINT_DAYS, REMINDER_DAYS, type Step, type StepKind } from '../core/schedule'
-import type { Span, SpanKind, Verdict } from '../core/types'
+import { needsCheck, type Span, type SpanKind, type Verdict } from '../core/types'
 import { wholeRequests } from './marks'
 
 const KIND_LABEL: Record<SpanKind, string> = {
   voice: 'asks for your voice',
   written: 'a way to write',
+  maybe: 'a way to write that you need to check',
   closed: 'closed channel',
   deadline: 'deadline',
   reference: 'reference',
@@ -31,11 +32,12 @@ export function MarkedText({ text, spans }: { text: string; spans: Span[] }) {
   return <div className="received">{out}</div>
 }
 
-export function Legend() {
+export function Legend({ maybe = false }: { maybe?: boolean }) {
   return (
     <ul className="legend" aria-label="What the colours mean">
       <li><span className="mark voice" aria-hidden="true">call us</span> Asks for your voice or a visit</li>
       <li><span className="mark written" aria-hidden="true">write to</span> A way to write to them</li>
+      {maybe && <li><span className="mark maybe" aria-hidden="true">form</span> A way to write that you need to check</li>}
       <li><span className="mark closed" aria-hidden="true">by email</span> A channel they say is closed</li>
       <li><span className="mark deadline" aria-hidden="true">by 5 May</span> Deadline</li>
       <li><span className="mark reference" aria-hidden="true">AB-123</span> Reference</li>
@@ -48,6 +50,12 @@ export const VERDICT: Record<Verdict, { title: string; text: string }> = {
   written_open: { title: 'A written channel is open', text: 'They name a way to write to them. Your letter uses it.' },
   unclear: { title: 'Not clear', text: 'We did not find how they want you to answer. Your letter asks them.' },
 }
+
+const CHECK_FIRST = {
+  title: 'Check this first',
+  text: 'They mention a way to write, but we cannot tell if it works for this. Your letter asks them to confirm it.',
+}
+export const verdictFor = (a: { verdict: Verdict; spans: Span[] }) => (needsCheck(a) ? CHECK_FIRST : VERDICT[a.verdict])
 
 const STEP: Record<StepKind, { title: string; text: string }> = {
   send: { title: 'Send your letter', text: 'Reply to their message, or use the written channel they named. Keep a copy.' },

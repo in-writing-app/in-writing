@@ -187,10 +187,10 @@
  {
   "id": "ind-en-12",
   "lang": "en",
-  "verdict": "written_open",
+  "verdict": "voice_only",
   "spans": [
    {
-    "kind": "written",
+    "kind": "closed",
     "start": 4,
     "end": 12,
     "text": "web chat"
@@ -204,7 +204,7 @@
   ],
   "reference": null,
   "deadline": null,
-  "quote": "Our web chat has been retired."
+  "quote": "The team on the helpline will be glad to go over the bill with you."
  },
  {
   "id": "ind-en-13",
@@ -241,9 +241,9 @@
    },
    {
     "kind": "written",
-    "start": 77,
+    "start": 65,
     "end": 89,
-    "text": "enquiry form"
+    "text": "fill in the enquiry form"
    }
   ],
   "reference": null,
@@ -285,19 +285,13 @@
  {
   "id": "ind-en-17",
   "lang": "en",
-  "verdict": "written_open",
+  "verdict": "voice_only",
   "spans": [
    {
     "kind": "voice",
     "start": 24,
     "end": 48,
     "text": "have a conversation with"
-   },
-   {
-    "kind": "written",
-    "start": 77,
-    "end": 85,
-    "text": "by email"
    },
    {
     "kind": "voice",
@@ -308,7 +302,7 @@
   ],
   "reference": null,
   "deadline": null,
-  "quote": "Let us know by email which afternoon you are free for the call."
+  "quote": "A manager would like to have a conversation with you about this."
  },
  {
   "id": "ind-en-18",

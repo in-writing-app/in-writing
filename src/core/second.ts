@@ -2,7 +2,7 @@
  * The optional second reading. A model proposes sentences; it decides nothing.
  * Used by the server (to ask and to check) and by the page (to apply what the person accepts).
  */
-import type { Analysis, Span, Verdict } from './types'
+import { needsCheck, type Analysis, type Span, type Verdict } from './types'
 
 /**
  * The model is also asked about ways to write, but those answers are thrown away: on the blind set they were
@@ -79,7 +79,7 @@ export function applyProposals(a: Analysis, accepted: Proposal[]): Analysis {
   const spans = [...a.spans]
   for (const p of accepted) spans.push(...free(p, spans))
   const first = (kind: ProposalKind) => accepted.find((p) => p.kind === kind)
-  const verdict: Verdict = a.verdict === 'unclear' && first('voice') ? 'voice_only' : a.verdict
+  const verdict: Verdict = a.verdict === 'unclear' && first('voice') && !needsCheck(a) ? 'voice_only' : a.verdict
   const about = first('voice') ?? first('closed')
   const quote = verdict !== a.verdict || !a.quote ? (about ? short(about.text) : a.quote) : a.quote
   return { ...a, spans: spans.sort((x, y) => x.start - y.start), verdict, quote }

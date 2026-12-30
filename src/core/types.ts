@@ -1,5 +1,6 @@
 export type Lang = 'en' | 'es'
-export type SpanKind = 'voice' | 'written' | 'closed' | 'deadline' | 'reference'
+/** `maybe` is a way to write that may not serve for this matter: the person has to check it. */
+export type SpanKind = 'voice' | 'written' | 'maybe' | 'closed' | 'deadline' | 'reference'
 
 /** A stretch of the received text. Offsets are into the original string. */
 export interface Span {
@@ -10,6 +11,9 @@ export interface Span {
 }
 
 export type Verdict = 'voice_only' | 'written_open' | 'unclear'
+
+/** They mention a way to write, but nothing shows that it serves for this matter. Never shown as open. */
+export const needsCheck = (a: { verdict: Verdict; spans: Span[] }) => a.verdict === 'unclear' && a.spans.some((s) => s.kind === 'maybe')
 
 export interface Analysis {
   lang: Lang

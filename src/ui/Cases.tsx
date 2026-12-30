@@ -8,7 +8,7 @@ import { timeline } from '../core/door'
 import type { CaseStore } from '../data/store'
 import { DoorPanel, DoorSign } from './DoorPanel'
 import { entryTitle } from './Record'
-import { CopyButton, MarkedText, PageTitle, Schedule, VERDICT } from './parts'
+import { CopyButton, MarkedText, PageTitle, Schedule, verdictFor } from './parts'
 
 const SAVE_FAILED = 'The change could not be saved. Try again.'
 
@@ -175,7 +175,7 @@ export function CaseDetail({ store, base, id }: { store: CaseStore; base: string
         </div>
         <div>
           <h2>Their reply</h2>
-          <p><strong>{VERDICT[c.verdict].title}</strong> · received {formatDate(c.receivedOn)}</p>
+          <p><strong>{verdictFor({ verdict: c.verdict, spans: analyseText(c.receivedText, c.receivedOn).spans }).title}</strong> · received {formatDate(c.receivedOn)}</p>
           <MarkedText text={c.receivedText} spans={analyseText(c.receivedText, c.receivedOn).spans} />
         </div>
       </section>

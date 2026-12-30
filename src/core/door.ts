@@ -5,7 +5,7 @@
 import type { CaseRecord } from './case'
 import { addDays, daysBetween } from './dates'
 import { analyseText } from './rules'
-import type { Lang } from './types'
+import { needsCheck, type Lang } from './types'
 
 export const LINK_DAYS = 30
 export const MAX_SHARED = 2000
@@ -78,7 +78,10 @@ export function letterWithLink(body: string, link: string, expiresOn: string, la
 
 /** A "written channel" that is only a phone number is not one. */
 export const looksLikePhone = (s: string) => !/[@]|https?:|www\./i.test(s) && /\d(?:[\s().-]*\d){6,}/.test(s)
-export const asksForVoice = (text: string, today: string) => analyseText(text, today).verdict === 'voice_only'
+export function asksForVoice(text: string, today: string): boolean {
+  const a = analyseText(text, today)
+  return a.verdict === 'voice_only' || (needsCheck(a) && a.spans.some((s) => s.kind === 'voice'))
+}
 
 export function answerIsValid(a: DoorAnswer, today: string): boolean {
   const fits = (s: string, max: number) => s.trim().length > 0 && s.trim().length <= max

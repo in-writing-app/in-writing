@@ -25,6 +25,10 @@ const CALLING = String.raw`(?:calling|phoning|ringing|telephoning)`
 const PLACE = String.raw`(?:office|branch|desk|counter|reception|cent(?:er|re)|shop|store|surgery|clinic|hospital|town hall|depot|library|station|building)s?`
 const LUGAR = String.raw`(?:oficinas?|sucursal(?:es)?|centro|ventanillas?|mostrador|recepci[óo]n|delegaci[óo]n|sede(?! electr)|ayuntamiento|consulta|tienda|hospital|cl[íi]nica|juzgado)`
 
+/** What a person gets done through a website or an app. Looking something up is not on the list. */
+const DO_EN = '(?<!\\b(?:your|the|an?|my|our|this|any|of) )(?:apply|order|request|report|claim|renew|submit|complain|cancel|change|tell us|send us|message us|ask us)'
+const DO_ES = String.raw`(?:solicit|tramit|present|gestion|reclam|comunic|denunci|renov|modific|anul|cancel)(?:ar|a|e|as|ando)(?:la|lo|las|los|nos)?`
+
 const VOICE = [
   // English: phoning
   String.raw`\b(?:please )?(?:(?:give us a )?${CALL})(?: us| our [\w ]{2,40}?| the [\w ]{2,40}?)?(?: back)?(?: on| at)? ${PHONE}`,
@@ -95,6 +99,9 @@ const VOICE = [
   String.raw`\b(?:pres[ée]nt(?:ese|arse|ate|arte|ense)|se presente|asist(?:a|ir)|entr[ée]g(?:uelo|uela|arlo|arla)|rec[óo]j(?:a|alo|ala)|recoger(?:lo|la)?|firmar(?:lo|la)?|inscribirse)\b[^.;@]{0,30}? (?:en|a|al) (?:(?:la|el|las|los|su|nuestra|nuestras|una|cualquier)(?: \w+)? )?${LUGAR}\b`,
   String.raw`\b(?:en|por) (?:(?:la|el|nuestra|nuestras|cualquier) )?(?:ventanillas?|mostrador)\b`,
   String.raw`\btr(?:aiga|aer|áiga(?:lo|la|nos))\b`,
+  String.raw`\b(?:utilice|use|usar|utilizar) (?:nuestro|el) tel[ée]fono\b`,
+  String.raw`\b(?:tele)?phone(?: number)?: ?${PHONE}`,
+  String.raw`\btel[ée]fonos?(?: de [\wáéíóúñ]+)?: ?${PHONE}`,
 ]
 
 /** Enough on its own to say "you can write to them", unless negated. */
@@ -116,7 +123,16 @@ const WRITTEN = [
   String.raw`\b(?:online|contact|web|enquiry|complaints?|request) form\b`,
   String.raw`\bform on (?:our|the) (?:web ?site|web ?page|site|app|portal)\b`,
   String.raw`\b(?:live chat|web ?chat|secure messag(?:e|es|ing))\b`,
-  String.raw`\b(?:through|via|using|in|on|to) (?:your|the|our) (?:online |customer |patient |tenant )?(?:account|portal)\b`,
+  String.raw`\b(?:through|via|using) (?:your|the|our) (?:online |customer |patient |tenant )?(?:account|portal)\b`,
+  String.raw`\b(?:sign|log) ?in ?to (?:your|the|our) (?:[\w-]+ ){0,2}(?:account|portal|app)\b[^.;\n]{0,20}? to (?:${DO_EN})\b`,
+  String.raw`\b(?:${DO_EN})\b[^.;@\n]{0,60}? (?:online|(?:through|via|using|in|on) (?:your|the|our) (?:[\w-]+ ){0,3}(?:online (?:system|service)|app|portal|account))\b`,
+  String.raw`\b(?:online|(?:through|via|using|in|on) (?:your|the|our) (?:[\w-]+ ){0,2}(?:app|portal|account)),? you can (?:${DO_EN})\b`,
+  String.raw`\b(?:post|return|send) (?:it|them|this|these|the (?:[\w-]+ )?(?:form|slip)) (?:back )?to (?:us|me)\b`,
+  String.raw`\bsend us a message\b`,
+  // Pages often hide their address from robots: the way to write is there even if the address is not.
+  String.raw`\be-?mail(?: us)?(?: at|:)? ?\[email\W{0,2}protected\]`,
+  String.raw`\b(?:complete|fill in|fill out|submit) (?:our|the|this|an?) (?:[\w-]+ ){0,4}form\b`,
+  String.raw`\bchat (?:to|with) (?:us|an? \w+) online\b`,
   String.raw`\b(?:upload|submit|send|attach)\b[^.;]{0,40}? (?:online|(?:on|through|via|using|in|to) (?:your|the|our) (?:\w+ )?(?:web ?site|app|portal|account))\b`,
   String.raw`\b(?:send|post|return|mail|write|go|addressed)\b[^.;@]{0,60}? to [^.;@]{0,40}?(?:\bPO Box \d+|\d+[a-z]?,? (?:[A-Z][\w']+ ){1,3}(?:Street|St|Road|Rd|Lane|Avenue|Ave|Way|Square|Drive|Close|Place|Row|Hill|Court|Terrace|Gardens))\b`,
   // Spanish
@@ -128,6 +144,10 @@ const WRITTEN = [
   String.raw`\b(?:respond(?:a|er|e|iendo)|contest(?:e|ar|a|ando)|en respuesta) a (?:este|esta|ese)(?: mismo| misma)? (?:correo|mensaje|e-?mail|carta|escrito|sms)(?: electr[óo]nico)?\b`,
   String.raw`\bformulario(?: (?:web|de contacto|online|en l[íi]nea|electr[óo]nico|de solicitud|de reclamaci[óo]n))?\b`,
   String.raw`\b(?:sede|registro) electr[óo]nic[ao]\b`,
+  String.raw`\b(?:a trav[ée]s de|desde|mediante|en|con) (?:la|el|nuestra|nuestro|tu|su) (?:[\wáéíóúñ]+ )?(?:app|aplicaci[óo]n|portal|web|[áa]rea (?:privada|personal|de cliente)s?|oficina virtual|chatbot)\b[^.;\n]{0,40}? (?:${DO_ES})`,
+  String.raw`\b(?:${DO_ES})\b[^.;@\n]{0,60}? (?:a trav[ée]s de|desde|mediante|en) (?:la|el|nuestra|nuestro|tu|su) (?:[\wáéíóúñ]+ )?(?:app|aplicaci[óo]n|[áa]rea (?:privada|personal|de cliente)s?|oficina virtual|chatbot)\b`,
+  String.raw`\b(?:realizarlo|hacerlo|tramitarlo|solicitarlo)\b[^.;\n]{0,30}? (?:a trav[ée]s de|desde|en|por|mediante) (?:la|esta|nuestra) (?:p[áa]gina )?web\b`,
+  String.raw`\bchatbot (?:te|le|os|les) permite (?:[\wáéíóúñ]+ ){0,4}(?:${DO_ES})\b`,
   String.raw`\b(?:env[íi]\w+|remit\w+|s[úu]b\w+|adjunt\w+|aport\w+|present\w+|entreg\w+|hacerlo|h[áa]galo)\b[^.;@]{0,50}? (?:a|en|por|desde|a trav[ée]s de|mediante) (?:la|el|su|nuestra|nuestro) (?:web|p[áa]gina web|portal|aplicaci[óo]n|app|[áa]rea (?:privada|personal|de cliente))\b`,
   String.raw`\b(?:env[íi]|remit|mand|dirij|dirig|escr[íi]b)\w+\b[^.;@]{0,60}? a (?:la |el )?(?:calle|c/|avenida|avda\.?|plaza|paseo|apartado de correos)`,
 ]
@@ -161,7 +181,7 @@ const NEGATION =
 /** "If you do not call, we will close your case" is a demand. "If you cannot call" is not. */
 const OR_ELSE = /^\W*(?:if you (?:do not|don't|fail to|have not|haven't)|failure to|si no)(?!\p{L})(?! (?:want|wish|have|like|pued|pud|quier|dese|prefier|le es|tien|dispon))/iu
 const CLOSED_AFTER =
-  /^[^,]{0,45}?(?:\b(?:is|are|was|will|can|do|does|has|have|be|been|being)(?: not|n't| no longer| never| now closed| closed| unavailable| discontinued| unmonitored| switched off| offline| down| out of | suspended| withdrawn)|\b(?:cannot|can't|won't|unavailable|unmonitored|unattended)\b|(?<!\p{L})(?:ya )?no (?:est[áa]n?|se|es|son|ser[áa]n?|admite|acepta|funciona|recibe|tiene)(?!\p{L})|(?<!\p{L})no (?:atendid|supervisad|disponible)|(?<!\p{L})ha dejado de|(?<!\p{L})fuera de servicio|(?<!\p{L})(?:ha sido|est[áa]) (?:cerrado|deshabilitado|desactivado|suspendido))/iu
+  /^\W*(?:closed|unavailable|cerrad[oa]|suspendid[oa]|no disponible)(?!\p{L})|^[^,]{0,45}?(?:\b(?:is|are|was|will|can|do|does|has|have|be|been|being)(?: been)?(?: not| retired|n't| no longer| never| now closed| closed| unavailable| discontinued| unmonitored| switched off| offline| down| out of | suspended| withdrawn)|\b(?:cannot|can't|won't|unavailable|unmonitored|unattended)\b|(?<!\p{L})(?:ya )?no (?:est[áa]n?|se|es|son|ser[áa]n?|admite|acepta|funciona|recibe|tiene)(?!\p{L})|(?<!\p{L})no (?:atendid|supervisad|disponible)|(?<!\p{L})ha dejado de|(?<!\p{L})fuera de servicio|(?<!\p{L})(?:ha sido|est[áa]) (?:cerrado|deshabilitado|desactivado|suspendido))/iu
 const CLOSED_BEFORE = /(?<!\p{L})(?:unmonitored|unattended|closed|withdrawn|discontinued|removed|retired|switched off|hemos (?:cerrado|eliminado|retirado|desactivado|suprimido))(?!\p{L})[^,]{0,30}$/iu
 /** They mention the channel only to say they got something, or where they send things. */
 const JUST_MENTIONED =
@@ -174,7 +194,7 @@ const BOOKING = /\b(?:appointment|book (?:a|your)|cita(?: previa)?)\b/iu
 const BOOKING_TOOL = /form|portal|account|online|web|app|sede|registro|área/iu
 /** Any channel that only sets up a phone call is not one either. */
 const FOR_A_CALL =
-  /\b(?:(?:so|and)(?: that)? (?:we|someone|an? \w+)(?: can|'ll| will) (?:call|phone|ring)|(?<!\b(?:will|can|we|we'll|then) )(?:request|arrange|book|ask for|schedule) an? (?:[\w-]+ )?(?:call|call ?back|phone call|visit)|(?:para que|y) (?:(?:le|te|os|les)|(?:un|una|alg[úu]n|nuestr[oa]) \w+ (?:le|te|os|les)) (?:llam|telefone)|(?:solicit|ped|pid|concert)\w+ (?:una|la) (?:llamada|videollamada|visita))/iu
+  /\b(?:(?:so|and)(?: that)? (?:we|someone|an? \w+)(?: can|'ll| will) (?:call|phone|ring)|(?<!\b(?:will|can|we|we'll|then) )(?:request|arrange|book|ask for|schedule) an? (?:[\w-]+ )?(?:call|call ?back|phone call|visit)|(?:para que|y) (?:(?:le|te|os|les)|(?:un|una|alg[úu]n|nuestr[oa]) \w+ (?:le|te|os|les)) (?:llam|telefone)|(?:free|available|disponible) (?:for|para) (?:the|a|la|una) (?:call|llamada)|(?:best|good|convenient|suitable) time (?:for us )?to (?:call|ring|phone)|cu[áa]ndo podemos llamar|(?:solicit|ped|pid|concert)\w+ (?:una|la) (?:llamada|videollamada|visita))/iu
 /** The line above a form can say that it only gets the person a phone call: "We call you", "Te llamamos nosotros". */
 const CALLBACK_HEADING =
   /(?<!\p{L})(?:(?:te|le|os|les) llamamos|we(?:'ll| will)? (?:call|phone|ring) you|(?:request|get|ask for|arrange) an? call ?back|call me back|ll[áa]m(?:adme|ame|enme|eme))(?!\p{L})[^\n]{0,30}$/iu
@@ -185,6 +205,27 @@ const PAPERWORK = /form|post|letter|in writing|online|carta|escrito|correo posta
 /** Side doors that do not lead to the person's own case. */
 const OTHER_MATTERS =
   /\b(?:(?:general|other|all other|any other) (?:enquir|quer|question|matter|issue)|unsubscribe|survey|feedback|newsletter|encuesta|darse de baja|dejar de recibir|(?:otras|demás) (?:consultas|cuestiones|gestiones)|consultas generales)/iu
+/** A channel for one particular matter. If everything else asks for a voice, it may not serve for this case. */
+const ONE_MATTER =
+  /(?<!\p{L})(?:press|media|journalists?|complain\w*|data protection|privacy|freedom of information|accessib\w*|website problem|(?:problem|issue|error)s? (?:with|on|using) (?:this|the|our) (?:web ?site|web ?page|site|page|app)|(?:problema|error|fallo)s? (?:con|en) (?:la|esta|nuestra) (?:p[áa]gina|web|app|aplicaci[óo]n)|jobs?|careers?|work (?:for|with) us|trabaj\w+ con nosotros|technical (?:problem|issue|support)|vacanc\w*|recruit\w*|fraud|scams?|suppliers?|prensa|quejas?|reclamaci[óo]n(?:es)?|sugerencias?|agradecimientos?|protecci[óo]n de datos|transparencia|accesibilidad|empleo|proveedores|incidencias? t[ée]cnicas?|problemas t[ée]cnicos|soporte t[ée]cnico|fraude)(?!\p{L})/iu
+/** "Only by phone", "you must call first": whatever else is written, a call or a visit is said to be needed. */
+const VOICE_NEEDED =
+  /(?<!\p{L})(?:only (?:be (?:\w+ ){0,2})?(?:by (?:tele)?phone|over the phone|in person|by calling)|(?:by (?:tele)?phone|in person) only|(?<!not |n't |no )(?:must|need to|have to) (?:first )?(?:call|phone|ring|telephone|attend|come in|visit)(?! (?:back|you))|(?:call|phone|ring|telephone) (?:us )?(?:first|before (?:you|sending|completing|filling))|(?:s[óo]lo|solamente|[úu]nicamente|exclusivamente) (?:\w+ ){0,2}?(?:por tel[ée]fono|telef[óo]nicamente|presencial(?:mente)?|en persona|de forma presencial|de manera presencial)|needs? an? (?:(?:tele)?phone|video|face-to-face) (?:interview|call|appointment)|(?:presencial(?:mente)?|por tel[ée]fono) (?:exclusivamente|[úu]nicamente)|(?<!no )(?:debe[ns]?|deber[áa][ns]?|tienen? que) (?:\w+ )?(?:llamar|acudir|personarse|presentarse|comparecer)|llam(?:e|ar) (?:antes|previamente|primero))(?!\p{L})/iu
+/** They keep the person informed by these means; it is not how the person writes to them. */
+const NOTICES = /(?<!\p{L})(?:reminders?|alerts?|notifications?|updates|comunicaci[óo]n(?:es)?|recordatorios?|notificaci[óo]n(?:es)?|avisos?|confirmaci[óo]n)(?!\p{L}) (?:de|of|for|about|will|se|son|ser[áa]n?|by|por|v[íi]a|a trav[ée]s)(?!\p{L})/iu
+/** What they send, not what the person sends. */
+const MAILINGS =
+  /(?<!\p{L})(?:newsletters?|mailing list|bolet[íi]n(?:es)?|(?:bills?|invoices?|statements?|facturas?|recibos?|extractos?)(?: (?:will be|are|is))?(?: (?:sent|delivered))? (?:by|por) (?:e-?mail|post|correo))(?!\p{L})/iu
+/** Open to some people or for one use only. */
+const SOME_ONLY =
+  /(?<!\p{L})(?:only for|for [^.,;]{1,30} only|(?:s[óo]lo|solamente|[úu]nicamente|exclusiv[oa]s?|exclusivamente) (?:es )?para)(?!\p{L})/iu
+const AFTER_TALKING =
+  /(?<!\p{L})(?:(?:once|after|when) (?:we|you)(?:'ve| have)? (?:spoken?|talked|called|phoned|call|speak|phone)|after (?:calling|speaking|phoning)|(?:tras|despu[ée]s de|una vez que?(?: haya)?) (?:llam|habl)\p{L}*)(?!\p{L})/iu
+/** Only finding something out or downloading it. */
+const LOOK_UP = /(?<!\p{L})(?:more information|find out more|further (?:information|details)|read (?:about|our)|download|check (?:the status|your balance)|m[áa]s informaci[óo]n|consult(?:e|ar|a) (?:la|el|los|las)|informaci[óo]n (?:en|sobre)|descarg\p{L}*)(?!\p{L})/iu
+const DOES = new RegExp(`(?<!\\p{L})(?:${DO_EN}|${DO_ES}|complete|fill (?:in|out)|rellen\\p{L}*|cumpliment\\p{L}*|env[íi]\\p{L}*|contact(?:o|ar)?|write|escr\\p{L}*)(?!\\p{L})`, 'iu')
+/** Changing or cancelling a visit is the matter itself, not a way to arrange one. */
+const CHANGE_BOOKING = /(?<!\p{L})(?:cancel|chang|reschedul|modific|anul|cambi|reprogram)\p{L}*/iu
 /** Written words that need the person as the writer: "put it in writing", not "a written decision". */
 const PERSON_WRITES =
   /\b(?:you|your|please|send|put|reply|respond|ask|apply|request|write|make|submit|tell|us|accept|only|usted|puede|debe|env[íi]\w*|present\w*|solicit\w*|respond\w*|contest\w*|ponga\w*|h[áa]ga\w*|remit\w*|aport\w*|p[íi]da\w*|escrib\w*|formul\w*|deal|happy to|atendemos|tramitamos|gestionamos|admitimos)\b/iu
@@ -209,7 +250,7 @@ function splitClauses(text: string): Clause[] {
     add(/\sy\s+(?=ll[áa]m)/giu)
     // "If you cannot call, email us" and "not by phone, write to us": the comma ends the "not".
     // "You cannot email, write to us or use the form" stays whole, so nothing opens by mistake.
-    add(/,\s*(?=(?:e-?mail|write|reply|respond|contact|send|text|message|drop|leave|fill|complete|m[áa]nd|d[ée]j|escr[íi]b|env[íi]|respond|contest|utilice|rellene|cumplimente))/giu, null, (at) => {
+    add(/,\s*(?=(?:e-?mail|write|reply|respond|contact|send|text|message|drop|leave|fill|complete|go to|select|choose|use|log|sign|m[áa]nd|d[ée]j|escr[íi]b|env[íi]|respond|contest|utilice|rellene|cumplimente))/giu, null, (at) => {
       const before = body.slice(0, at)
       return /^\s*(?:if|when|si|cuando)(?!\p{L})/iu.test(before) || matches(VOICE_RX, before).length > 0
     })
@@ -242,6 +283,13 @@ function findChannels(text: string): Span[] {
   const spans: Span[] = []
   let previousNegated = false
   const callFirst = text.search(CALL_FIRST) >= 0
+  // "You need to call us, or email…" leaves a choice.
+  const voiceNeeded = [...text.matchAll(new RegExp(VOICE_NEEDED, 'giu'))].some((m) => {
+    const rest = plainSentence(text, m.index).slice(m[0].length)
+    const or = rest.search(/(?<!\p{L})(?:or|o|u)(?!\p{L})/iu)
+    return or < 0 || matches(WRITTEN_RX, rest.slice(or)).length === 0
+  })
+  const outside = (line: string) => matches(VOICE_RX, text.replace(line, ' ')).length > 0
   for (const clause of splitClauses(text)) {
     const plain = clause.text.replace(NOT_REALLY_NEGATIVE, (m) => ' '.repeat(m.length))
     const orElse = OR_ELSE.test(plain)
@@ -275,7 +323,23 @@ function findChannels(text: string): Span[] {
 
     const mentionedOnly = JUST_MENTIONED.test(clause.text)
     const written = matches(WRITTEN_RX, clause.text)
+    /** A short line above that works as a heading. */
+    const heading = (at: number) => {
+      const line = lineAbove(text, clause.start + at)
+      return line.length <= 70 && !/[.!?]$/u.test(line) ? line : ''
+    }
+    const inDoubt = (m: { text: string }, sentence: string, about: string) =>
+      voiceNeeded ||
+      OTHER_MATTERS.test(about) ||
+      AFTER_TALKING.test(sentence) ||
+      (SOME_ONLY.test(sentence) && outside(sentence)) ||
+      (ONE_MATTER.test(`${about} ${m.text}`) && outside(sentence)) ||
+      (!m.text.includes('@') && LOOK_UP.test(sentence) && !DOES.test(sentence))
+    /** "This mailbox is not read: name@example.org". */
+    const lead = text.slice(0, clause.start).split('\n').at(-1)!.match(/[^.!?]*:\s*$/u)?.[0] ?? ''
+    const leadClosed = NEGATION.test(lead) && matches(WEAK_RX, lead).length > 0 && matches(VOICE_RX, lead).length === 0
     const isClosed = (m: { index: number; text: string }) =>
+      (leadClosed && /^\W*$/u.test(clause.text.slice(0, m.index))) ||
       negatedBefore(m.index) ||
       CLOSED_AFTER.test(clause.text.slice(m.index + m.text.length)) ||
       CLOSED_BEFORE.test(clause.text.slice(0, m.index)) ||
@@ -284,14 +348,16 @@ function findChannels(text: string): Span[] {
     for (const m of written) {
       const before = clause.text.slice(0, m.index)
       if (isClosed(m) || /(?:no-?reply|do-?not-?reply|noresponder|no-responder)[\w.-]*@/i.test(m.text)) push('closed', m.index, m.text)
-      // When in doubt, say nothing: a wrong "you can write to them" costs the person most.
-      else if (mentionedOnly || THEY_SEND.test(before) || FOR_A_CALL.test(said) || OTHER_MATTERS.test(said)) continue
+      // Not a way for the person to write.
+      else if (mentionedOnly || THEY_SEND.test(before) || FOR_A_CALL.test(said) || ((NOTICES.test(before) || MAILINGS.test(before + m.text)) && !m.text.includes('@'))) continue
       else if (callFirst && PAPERWORK.test(m.text) && !m.text.includes('@')) continue
+      else if (OTHER_MATTERS.test(said) && voiceNeeded) continue
       else if (/form/iu.test(m.text) && CALLBACK_HEADING.test(lineAbove(text, clause.start + m.index))) continue
-      else if (BOOKING.test(clause.text) && BOOKING_TOOL.test(m.text)) continue
-      else if (/form/iu.test(m.text) && voice.length > 0 && !/(?<!\p{L})(?:or|o|u)(?!\p{L})/iu.test(clause.text)) continue
+      else if (BOOKING_TOOL.test(m.text) && BOOKING.test(`${clause.text}\n${heading(m.index)}`) && !CHANGE_BOOKING.test(`${said}\n${heading(m.index)}`)) continue
+      else if (/form/iu.test(m.text) && voice.length > 0 && !/^,/.test(clause.text.slice(m.index + m.text.length)) && !/(?<!\p{L})(?:or|o|u)(?!\p{L})/iu.test(clause.text)) continue
       else if (/^(?:in writing|por escrito)$/iu.test(m.text) && !PERSON_WRITES.test(clause.text)) continue
-      else push('written', m.index, m.text)
+      // In doubt: show the words and ask the person to check them. A wrong "you can write to them" costs most.
+      else push(inDoubt(m, said, `${heading(m.index)}\n${said}`) ? 'maybe' : 'written', m.index, m.text)
     }
     for (const m of matches(WEAK_RX, clause.text)) if (!mentionedOnly && isClosed(m)) push('closed', m.index, m.text)
     if (clause.link === null) previousNegated = negatedAt >= 0
@@ -425,7 +491,7 @@ export function detectLang(text: string): Lang {
 }
 
 /** Earlier entries win when two spans overlap. */
-const PRIORITY: SpanKind[] = ['reference', 'written', 'closed', 'voice', 'deadline']
+const PRIORITY: SpanKind[] = ['reference', 'written', 'maybe', 'closed', 'voice', 'deadline']
 
 function resolveOverlaps(spans: Span[]): Span[] {
   const ranked = [...spans].sort(
@@ -457,8 +523,8 @@ export function analyseText(original: string, receivedOn: string): Analysis {
     ...deadlines.map((d) => d.span),
   ]).map((s) => ({ ...s, text: original.slice(s.start, s.end) }))
   const first = (kind: SpanKind) => spans.find((s) => s.kind === kind)
-  const verdict: Verdict = first('written') ? 'written_open' : first('voice') ? 'voice_only' : 'unclear'
-  const toQuote = verdict === 'written_open' ? first('written') : (first('voice') ?? first('closed'))
+  const verdict: Verdict = first('written') ? 'written_open' : first('maybe') ? 'unclear' : first('voice') ? 'voice_only' : 'unclear'
+  const toQuote = first('written') ?? first('maybe') ?? first('voice') ?? first('closed')
   return {
     lang: detectLang(text),
     verdict,

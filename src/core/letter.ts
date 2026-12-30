@@ -1,10 +1,11 @@
 import { formatDate } from './dates'
-import type { Disclosure, Lang, Verdict } from './types'
+import { needsCheck, type Disclosure, type Lang, type Span, type Verdict } from './types'
 
 export interface LetterInput {
   lang: Lang
   verdict: Verdict
   quote: string | null
+  spans?: Span[]
   reference: string | null
   deadline: string | null
   /** What the person wants from them, in their own words. */
@@ -39,6 +40,13 @@ export function writeLetter(input: LetterInput): Letter {
 
   if (input.verdict === 'written_open') {
     blocks.push(t('I am writing to you, as your message allows. Please answer me in writing too.', 'Les escribo, como permite su mensaje. Les pido que me contesten también por escrito.'))
+  } else if (needsCheck({ verdict: input.verdict, spans: input.spans ?? [] })) {
+    blocks.push(
+      t(
+        'I am asking you to deal with this in writing. Please confirm whether I can use the way to write that you mention for this matter.',
+        'Les pido que tramiten este asunto por escrito. Confírmenme si para este asunto puedo usar la vía escrita que mencionan.',
+      ),
+    )
   } else {
     blocks.push(t('I am asking you to deal with this in writing.', 'Les pido que tramiten este asunto por escrito.'))
   }
