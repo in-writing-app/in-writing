@@ -45,7 +45,7 @@ export function Account({ backend, email, onChange }: { backend: Backend; email:
         <p className="error" role="alert">{message}</p>
         <button className="button" disabled={busy}>{mode === 'in' ? 'Sign in' : 'Create account'}</button>
       </form>
-      {!SIGN_UP_OPEN && <p>This is a test version, so new accounts are closed. You can use everything else without one.</p>}
+      {!SIGN_UP_OPEN && <p>New accounts are closed. You can use the whole demo without one.</p>}
       {SIGN_UP_OPEN && <p>
         <button type="button" className="link" onClick={() => (setMode(mode === 'in' ? 'up' : 'in'), setMessage(''))}>
           {mode === 'in' ? 'Create an account' : 'I already have an account'}
