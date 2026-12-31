@@ -136,6 +136,7 @@ accounts and no reply links outside the demo; cases stay in the person's browser
   (95 % interval 0–9 %). The price is caution: it did not see a way to write in 15 of 43, most of them in English, and
   in 7 of those it said “voice only”. An AI agent collected and labelled these too:
   see `evaluacion/RESULT-7-real2-rules.md`.
+- Later we tested the same rules on 78 new passages from 39 other organisations. The app got 57 right. Twice it said "you can write" when that was not true: 2 of 34 cases. Across both tests: 116 of 159 right, and 2 of 72 wrong "you can write".
 - **On a deployed `preview`, with invented users:** see `evidencia/prueba-en-aws.txt` (Spanish).
 - **Accessibility:** the whole demo with the keyboard only in Firefox and Safari, in Firefox also with forced high-contrast colours; and in
   Chrome focus, names, headings, text contrast (AA) and zoom to 400 %. What failed, what we fixed and what we did not
